@@ -118,6 +118,8 @@
 
 [20231022 OpenLeverage](#20231022-openleverage---business-logic-flaw)
 
+[20231019 ETF](#20231019-etf---unprotected-manualdeposit-credits-rewards-that-were-never-deposited)
+
 [20231019 kTAF](#20231019-ktaf---compoundv2-inflation-attack)
 
 [20231018 HopeLend](#20231018-hopelend---div-precision-loss)
@@ -145,6 +147,8 @@
 [20230929 DEXRouter](#20230929-dexrouter---arbitrary-external-call)
 
 [20230926 XSDWETHpool](#20230926-XSDWETHpool---reentrancy)
+
+[20230925 WAX](#20230925-wax---burnforeth-pays-eth-at-the-pairs-spot-price)
 
 [20230924 KubSplit](#20230924-kubsplit---pool-manipulation)
 
@@ -1548,6 +1552,23 @@ https://defimon.xyz/exploit/bsc/0x5366c6ba729d9cf8d472500afc1a2976ac2fe9ff
 
 ---
 
+### 20231019 ETF - Unprotected manualDeposit credits rewards that were never deposited
+
+### Lost: ~0.76 WETH
+
+```sh
+forge test --contracts ./src/test/2023-10/ETF_exp.sol -vvv
+```
+
+#### Contract
+[ETF_exp.sol](../../src/test/2023-10/ETF_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133171189518680168
+
+---
+
 ### 20231019 kTAF - CompoundV2 Inflation Attack
 
 ### Lost: ~$8K
@@ -1841,6 +1862,23 @@ forge test --contracts ./src/test/2023-09/XSDWETHpool_exp.sol -vvv
 #### Link Reference
 
 https://twitter.com/CertiKAlert/status/1706765042916450781
+
+---
+
+### 20230925 WAX - burnForEth pays ETH at the pair's spot price
+
+### Lost: ~4.6 ETH paid out of the WAX contract for burns (~4.04 WETH to the attacker)
+
+```sh
+forge test --contracts ./src/test/2023-09/WAX_exp.sol -vvv
+```
+
+#### Contract
+[WAX_exp.sol](../../src/test/2023-09/WAX_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133837664722018704
 
 ---
 

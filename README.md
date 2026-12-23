@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-881 incidents included.
+947 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,109 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261218 SKC](#20261218-skc---pair-skc-removed-by-earlier-sale-volume-then-the-pair-wbnb-bought-out)
+
+[20261216 TheCryptSpace](#20261216-thecryptspace---dividend-payout-swaps-with-no-minimum-output-and-can-be-triggered-by-anyone)
+
+[20261216 PositionExchange](#20261216-positionexchange---order-book-refunds-a-filled-buy-order-left-marked-as-resting-across-a-bitmap-word-boundary)
+
+[20261216 FCNY](#20261216-fcny---fcny-collateral-oracle-manipulation-the-vault-prices-deposited-fair-collateral-from-the-pancakeswap-v3-cakefair-pool-instant-slot0-spot-no-twap-no-deviation-guard-while-fcny-itself-is-priced-on-a-30-minute-twap-a-cake-funded-swap-pumps-the-pool-spot-so-a-dust-fair-deposit-00000881-fair-maxmintable-about-00000588-fcny-at-the-honest-spot-reports-maxmintable-of-about-316-trillion-fcny-the-attacker-flash-borrows-2000-cake-from-the-cakewbnb-v3-pool-pumps-the-spot-down-to-sqrtpricex96-8e19-mints-628740-fcny-through-the-public-mintfcny-path-against-the-inflated-valuation-sells-the-fair-back-so-the-price-reverts-repays-the-flash-loan-then-dumps-the-fcny-across-about-8-dex-pools-into-usdt-no-privileged-role-is-used)
+
+[20261216 Meshswap](#20261216-meshswap---stale-lending-oracle-overvalues-leveraged-lp-collateral)
+
+[20261215 Lo0p](#20261215-lo0p---lo0p-is-a-lending-amm-built-as-a-uniswap-v4-hook-lendinghookv2-that-lends-eth-out-of-its-own-loopeth-pool-borrow-values-loop-collateral-at-the-pool-instant-getslot0-spot-price-and-lends-40-of-that-value-guarded-only-by-a-same-block-lockout-lastswapblock-so-waiting-one-block-after-moving-the-price-defeats-it-two-more-defects-compound-it-an-exact-output-sell-skips-the-1-afterswap-fee-because-afterswap-returns-early-on-amountspecified--0-and-liquidate-only-rate-limits-against-lastliquidationblock-not-swaps-earlier-in-the-same-block-which-enables-same-tx-self-liquidation-the-attacker-funds-about-73-eth-through-an-aave-v3-credit-delegation-borrow-held-across-blocks-not-a-flash-loan-buys-672000-loop-about-67-of-supply-with-roughly-721-eth-via-an-exact-output-swap-to-pump-the-spot-waits-three-blocks-to-clear-the-lockout-posts-485000-loop-as-collateral-that-the-inflated-spot-values-at-about-151-eth-so-the-hook-lends-about-605-eth-exact-output-sells-33-eth-out-of-the-pool-fee-free-to-crash-the-price-then-self-liquidates-the-now-underwater-position-in-the-same-tx-so-the-hook-dumps-the-485000-loop-collateral-into-the-drained-pool-and-recovers-only-about-235-eth-against-the-roughly-605-eth-debt-and-finally-repays-the-aave-loan-netting-about-192-eth-ownership-is-renounced-and-every-entrypoint-used-is-public-and-permissionless)
+
+[20261215 SOLAURUM](#20261215-solaurum---token-burns-its-own-pair-reserve-after-every-sale-through-a-public-sell-helper)
+
+[20261215 YYDS](#20261215-yyds---spot-price-manipulation-of-a-treasury-backed-trading-proxy)
+
+[20261214 Jarvis](#20261214-jarvis---lending-module-books-collateral-from-maxwithdraw-while-the-vault-is-drained)
+
+[20261214 RootNFTStaking](#20261214-rootnftstaking---reentrancy-in-withdraw-repeats-a-reward-inflated-by-sending-in-wbnb)
+
+[20261214 ATR](#20261214-atr---lp-dividend-claimed-again-from-every-fresh-address-the-lp-is-moved-to)
+
+[20261210 PREDICT](#20261210-predict---predict-on-bnb-chain-is-a-non-standard-erc20-whose-verified-source-imports-a-file-named-openzeppelincontracts570tokenerc20erc20sol-that-is-not-the-real-openzeppelin-erc20-its-only-change-is-the-balanceof-view-which-returns-the-real-balance-when-_balancesaccount-is-at-least-800000e18-and-returns-0-otherwise-while-transfer-and-_update-keep-real-balances-intact-uniswap-v4-settles-erc20-debts-by-difference-crediting-a-payer-balanceofpoolmanager-after-a-transfer-minus-the-value-sync-snapshotted-before-it-and-both-reads-go-through-predicts-trojaned-balanceof-at-the-attack-block-the-predictbnb-pool-currency0-native-bnb-currency1-predict-fee-75-tickspacing-1-no-hook-holds-1151981020357906994052522-predict-in-the-poolmanager-above-the-cliff-so-it-reads-truthfully-inside-one-unlock-the-attacker-sells-that-entire-predict-reserve-for-14599298967413452269-native-bnb-then-covers-the-predict-debt-with-two-syncsettle-cycles-each-borrows-predict-from-the-poolmanager-with-take-so-its-real-balance-drops-just-below-800000-and-balanceof-reads-0-snapshots-0-with-sync-returns-the-borrowed-predict-so-the-manager-is-back-above-the-cliff-and-settle-then-credits-the-managers-whole-real-balance-against-a-near-zero-net-deposit-the-two-credits-sum-to-exactly-the-swap-debt-so-the-predict-delta-closes-at-zero-while-the-managers-real-predict-balance-is-left-untouched-take-the-swap-and-settle-are-all-permissionless-inside-unlock-so-the-threshold-crossing-predict-is-a-flash-borrow-from-the-poolmanager-itself-not-a-privileged-holding-and-no-predict-is-minted-to-the-attacker-the-attacker-takes-the-14599298967413452269-bnb-and-keeps-it)
+
+[20261210 SpaceDog](#20261210-spacedog---vault-re-executes-the-same-pending-order-on-every-empty-call)
+
+[20261207 Xave](#20261207-xave---xave-finances-fxpool-on-polygon-prices-each-swap-leg-from-the-pools-instant-token-balances-plus-a-chainlink-parity-reference-and-exposes-originswap-exact-in-and-targetswap-exact-out-with-no-bidask-consistency-or-deviationtwap-guard-tying-the-two-directions-together-so-on-the-live-pool-state-the-two-prices-disagree-a-targetswap-that-buys-the-non-usdc-token-costs-about-929-of-what-an-originswap-selling-the-same-amount-back-pays-out-and-a-buy-then-sell-round-trip-on-one-pool-nets-a-positive-usdc-spread-targetswap-originswap-and-the-balancer-v2-flash-loan-are-all-permissionless-so-the-attacker-flash-borrows-usdc-from-the-balancer-vault-and-loops-the-round-trip-to-skim-the-spread-each-pass-before-repaying-the-loan-across-two-pools-in-two-separate-incidents-the-hlptagphp-usdc-pool-for-about-16978-usdc-and-the-xsgdusdc-pool-for-about-32476-usdc)
+
+[20261207 BAKStaking](#20261207-bakstaking---inviter-reward-counts-a-flash-loaned-invitee-stake-for-the-whole-time-since-the-last-claim)
+
+[20261204 MaverickBinPool02](#20261204-maverickbinpool02---same-bin-accounting-flaw-on-two-more-pools)
+
+[20261204 MaverickBinPool](#20261204-maverickbinpool---swap-pays-out-of-several-bins-but-debits-only-one)
+
+[20261203 BitCat](#20261203-bitcat---reward-lp-paid-by-lp-balance-at-payout-time-through-zero-amount-transfers)
+
+[20261203 ORAC](#20261203-orac---public-recyclepair-burns-the-pair-reserve-once-per-missed-day-in-one-transaction)
+
+[20261202 PeakDeFi](#20261202-peakdefi---peakdefis-peakdefifund-on-ethereum-pays-a-cycles-referral-commission-as-totalcommissionofcyclec-times-the-referrers-peakreferraltoken-balanceofatmanagephaseendblockc-over-totalsupplyatmanagephaseendblockc-and-managephaseendblockc-is-set-to-blocknumber-when-nextphase-closes-cycle-c-so-the-referral-weight-snapshot-for-the-just-closed-cycle-is-the-current-block-depositusdcamount-referrer-mints-the-referrer-peakreferraltoken-in-proportion-to-the-deposit-and-because-the-minime-snapshot-is-read-at-the-current-block-it-counts-a-deposit-made-in-the-same-block-toward-the-already-closed-cycles-weight-nextphase-morphos-flash-loan-depositusdc-with-a-caller-chosen-referrer-peakreferralredeemcommissionforcycle-and-withdrawusdc-are-all-permissionless-the-referrer-auto-registers-and-needs-no-peak-stake-so-the-attacker-closes-cycle-19-flash-borrows-50m-usdc-from-morpho-deposits-it-to-mint-its-referrer-about-999995-of-the-referral-supply-redeems-cycle-19-for-essentially-the-whole-338k-usdc-commission-pool-withdraws-the-50m-principal-to-burn-the-referral-weight-and-repays-the-loan-keeping-152k-usdc-and-107-eth-while-the-commission-leftover-is-paid-to-the-protocols-own-market-wallet)
+
+[20261129 EOS](#20261129-eos---eos-eyeonthesky-is-a-reflection-bep20-on-bnb-chain-whose-public-burnuint256-forwards-straight-to-_burnmsgsender-value-which-bounds-value-by-the-callers-r-space-balance-_rowned-real-balances-are-stored-scaled-by-a-rate-on-the-order-of-1e53-but-subtracts-that-same-raw-value-from-the-t-space-total-supply-_ttotal-because-any-non-zero-eos-balance-has-an-_rowned-far-larger-than-the-whole-t-space-supply-a-holder-of-dust-eos-can-pass-a-value-near-_ttotal-drive-_ttotal-to-about-1-spike-the-reflection-rate-and-collapse-the-eoswbnb-pairs-balanceof-its-_rowned-over-the-rate-to-1-wei-burn-the-pairs-sync-and-the-pairs-swap-are-all-public-with-no-role-or-whitelist-so-the-attacker-burns-once-to-collapse-the-pairs-eos-reserve-calls-pairsync-to-bake-the-deflated-reserve-in-burns-a-tiny-amount-more-to-flip-the-_getcurrentsupply-guard-and-reflate-the-pairs-own-balance-back-above-the-now-stale-reserve-then-calls-pairswap-for-the-pairs-whole-wbnb-where-the-reflated-balance-over-the-stale-reserve-is-credited-as-amount0in-and-satisfies-the-constant-product-check-taking-12470-wbnb-while-spending-none)
+
+[20261127 SVT](#20261127-svt---svt-svtv2-is-a-fee-on-transfer-bep20-on-bnb-chain-whose-sell-path-deflates-its-own-pancakeswap-svtwbnb-pool-every-taxed-sell-calls-_burnfrompool-which-burns-svt-straight-out-of-the-pairs-balance-up-to-3-of-the-pair-per-sell-capped-by-a-90000-svt-burn_target-and-a-100-svt-floor-and-then-calls-pairsync-so-burning-the-pools-svt-reserve-while-the-wbnb-reserve-is-untouched-pushes-the-svt-price-up-with-no-wbnb-paid-the-tokens-only-anti-flash-guard-_wbnbabovereserve-gates-buys-and-does-nothing-about-the-sell-side-reserve-burn-the-attacker-flash-borrows-1125-wbnb-from-moolah-buys-39100-svt-while-the-pool-is-full-runs-185-tiny-sells-that-each-burn-3-of-the-remaining-reserve-and-skim-the-pushed-svt-into-the-router-so-the-stock-is-preserved-collapsing-the-reserve-from-75085-to-128-svt-while-wbnb-stays-flat-then-dumps-the-37991-svt-stock-into-the-svt-starved-pool-to-drain-its-wbnb-to-073-and-repays-the-loan-the-phase-1-quota-gate-on-buys-is-bypassed-by-buying-with-the-swap-recipient-set-to-the-router-so-it-is-not-seen-as-a-buy-and-flashloan-the-swaps-the-sell-side-burn-and-the-skim-are-all-reachable-by-a-fresh-contract-with-no-role-whitelist-or-key)
+
+[20261124 BiswapPoolV3](#20261124-biswappoolv3---biswappoolv3-is-an-iziswap-style-discretized-liquidity-dex-whose-burn-delegates-to-liquiditymoduleburn-which-always-calls-_updateliquidity-with-a-negative-delta-to-remove-the-burnt-liquidity-from-the-position-record-and-the-per-point-deltas-but-only-decrements-the-pools-active-liquidity-stateliquidity-inside-an-if-withretyc--0--withretxc--0-block-where-yc-and-xc-are-the-amounts-withdrawn-at-the-current-price-point-when-a-position-sits-at-an-extreme-low-point-and-is-burnt-in-pieces-small-enough-that-withdrawnliquidityy--sqrtprice_96--296-floors-to-zero-with-the-x-leg-zero-because-liquidityx-is-zero-both-yc-and-xc-are-zero-and-the-block-is-skipped-so-the-position-liquidity-leaves-accounting-while-stateliquidity-keeps-it-as-phantom-active-liquidity-that-a-later-swap-converts-into-the-pools-real-tokens-mint-burn-and-swap-are-all-external-with-only-a-reentrancy-lock-and-no-role-or-whitelist-so-the-attacker-flash-borrows-wbnb-swaps-it-into-the-pool-to-push-the-price-to-the-extreme-low-point-mints-a-position-across-that-point-burns-it-in-ten-rounding-to-zero-slices-then-swaps-back-against-the-phantom-liquidity-to-pull-the-pools-wbnb-and-busd-out)
+
+[20261121 Aramid](#20261121-aramid---aramids-algorandvoi-to-base-bridge-pays-out-a-cross-chain-transfer-through-claimuint64-id-bytes-srctx-uint32bytesuint256bytes-proof-uint32-chainid-address-token-uint256-amount-address-recipient-bytes-note-bytes-signatures-where-the-two-validator-signatures-authenticate-only-the-transfer-fields-id-srctx-chainid-token-amount-recipient-note-and-not-the-proof-tuple-while-the-duplicate-claim-guard-keys-on-data-that-includes-that-unsigned-tuple-a-fresh-submitter-reuses-one-real-transfers-two-on-chain-signatures-verbatim-and-replays-the-claim-mutating-only-the-unsigned-proof-tuples-abi-encoding-on-each-call-so-the-guard-sees-a-new-key-every-time-while-the-signatures-keep-validating-and-because-the-recipient-is-a-signed-field-every-replay-pays-the-same-recipient-out-of-the-bridges-pre-minted-locked-avoi-supply-typeuint256max-so-one-authorized-transfer-is-paid-16-times-to-drain-1596801600-avoi-which-is-then-dumped-into-the-uniswap-v3-avoiusdc-pool-for-usdc-claim-is-permissionless-so-a-fresh-contract-holding-only-public-on-chain-signatures-drains-the-bridge-with-no-validator-key)
+
+[20261118 sBOLD](#20261118-sbold---k3-capitals-sbold-is-an-erc4626-vault-over-liquity-v2-bold-stability-pools-whose-permissionless-swap-routes-collateral-to-bold-through-a-fixed-1inch-v6-adapter-using-caller-supplied-calldata-and-swaplogic_execute-only-checks-that-the-vaults-bold-balance-rose-by-at-least-minout-without-verifying-the-adapter-actually-consumed-the-collateral-it-approved-1inch-v6s-generic-swapexecutor-desc-data-lets-the-caller-pass-an-arbitrary-executor-so-the-attacker-points-it-at-their-own-contract-and-delivers-bold-from-a-flash-loan-funded-liquity-trove-while-the-approved-collateral-is-left-in-place-or-pulled-straight-back-out-each-cycle-deposits-9m-bold-for-cheap-shares-pre-funds-4-weth-that-totalassets-then-counts-as-collateral-injects-bold-through-a-dummy-srctoken-swap-on-the-weth-pool-to-lift-the-share-price-redeems-the-shares-at-the-inflated-rate-and-pulls-the-4-weth-back-out-through-the-first-swaps-residual-approval-on-the-wsteth-pool-keeping-accounted-collateral-under-the-vaults-7500-bold-cap-eight-cycles-skim-21480-bold-of-depositors-funds-which-the-attacker-then-redeems-through-liquity-v2s-collateralregistry-into-weth-wsteth-and-reth-so-the-realized-profit-is-collateral-deposit-mint-redeem-and-swap-are-all-public-so-a-fresh-contract-drains-depositors-funds-with-no-role)
+
+[20261116 MOREDeFi](#20261116-moredefi---more-markets-is-an-aave-v3-fork-on-flow-evm-where-ankrflow-and-wflow-share-a-correlated-e-mode-category-id-1-with-a-97-ltv-and-a-975-liquidation-threshold-while-ankrflow-outside-e-mode-carries-an-81-liquidation-threshold-and-a-6-liquidation-bonus-setuseremode-is-guarded-only-by-a-post-change-health-factor-check-and-the-attacker-evades-it-by-dropping-out-of-e-mode-inside-a-nested-flash-loan-callback-at-the-one-point-where-the-position-has-collateral-supplied-but-no-borrow-debt-registered-yet-so-the-guard-sees-a-debt-free-account-and-passes-even-though-the-position-is-about-to-carry-a-wflow-borrow-sized-to-the-97-e-mode-ltv-once-the-flash-loans-settle-the-position-is-valued-at-the-81-threshold-against-a-near-97-wflow-debt-its-health-factor-is-below-1-with-no-price-move-and-the-attacker-self-liquidates-to-seize-the-ankrflow-collateral-at-the-6-bonus-and-leaves-the-mode-2-wflow-borrow-behind-as-unbacked-debt-draining-the-wflow-reserve-setuseremode-flashloan-supply-and-liquidationcall-are-all-public-aave-v3-entry-points-reachable-by-a-fresh-contract-with-no-role-and-one-transaction-runs-the-cycle-14-times-across-14-throwaway-position-contracts)
+
+[20261115 ChainGames](#20261115-chaingames---chain-games-runs-a-fork-of-polygons-validatorshare-delegated-staking-for-its-chain-token-and-validatorsharerestake-reinvests-a-holders-accrued-liquid-rewards-into-new-shares-as-rewardpershare---initialrewardpershare--balance-so-a-freshly-created-contract-that-receives-shares-by-erc20-transfer-keeps-an-initialrewardpershare-of-0-against-the-validators-already-accrued-rewardpershare-and-restake-mints-it-a-phantom-reward-backed-by-no-new-stake-buyvoucher-transfer-restake-sellvoucher-and-unstakeclaimtokens-are-all-reachable-by-a-fresh-contract-with-no-role-so-the-attacker-buys-a-1000-chain-voucher-on-the-open-market-routes-the-whole-balance-through-a-new-contract-each-round-so-every-restake-compounds-it-at-about-296-inflates-1000-chain-of-real-stake-into-over-36007148-shares-sells-them-into-a-legacy-unbond-waits-out-the-one-second-withdrawal-delay-and-claims-and-stakemanagertransferfunds-pays-the-full-unbond-out-of-the-shared-pool-of-nine-delegators)
+
+[20261110 Unifund](#20261110-unifund---unifund-lets-a-group-swap-its-pooled-funds-along-an-arbitrary-uniswap-v2-path-and-the-group-swap-facet-accounts-the-weth-spent-on-the-input-leg-and-the-weth-received-on-the-output-leg-as-two-separate-deltas-against-the-same-per-group-ledger-key-instead-of-netting-them-so-a-cyclic-path-weth-a-b-weth-whose-round-trip-nets-about-zero-weth-is-booked-as-a-weth-gain-there-is-no-guard-against-path0--pathlast-and-the-whole-flow-createtokenlist-addtokenstolist-locktokenlist-create-join-startfunding-the-cyclic-swap-finish-withdraw-is-reachable-by-a-fresh-eoa-with-no-role-so-the-attacker-flash-borrows-12-weth-from-the-balancer-v2-vault-deploys-its-own-path-tokens-and-seeds-rigged-wetha-ab-bweth-pools-creates-and-joins-a-group-swaps-twice-along-the-cyclic-path-to-double-credit-the-groups-weth-then-finish-and-withdraw-pay-the-phantom-balance-out-of-the-cores-shared-pool-taking-funds-that-belong-to-other-groups-with-the-flash-loan-repaid-in-the-same-callback)
+
+[20261109 GDC](#20261109-gdc---3464958-51225527454207054005-wbnb-gdcs-sell-into-its-pancake-v2-pair-forwards-70-and-then-calls-gdcmainonsellrewards-which-pays-untrusted-referral-accounts-in-bnb-before-the-reserve-floor-burn-syncs-two-referral-eoas-that-delegated-via-eip-7702-use-that-callback-to-push-wbnb-into-the-pair-and-swap-its-gdc-side-down-to-the-gross-sell-so-the-floor-burn-removes-the-gross-amount-and-the-unsynced-30-credit-is-excess-against-a-near-zero-gdc-reserve-and-the-deposited-wbnb-and-the-attacker-swaps-that-excess-for-the-pairs-wbnb-with-the-flash-loans-repaid-in-the-same-transaction)
+
+[20261104 TENDRIL](#20261104-tendril---tendrils-_transfer-taxes-any-non-privileged-sell-into-its-usdt-pair-30-and-as-a-side-effect-of-that-same-transfer-calls-the-pool-controllers-selltoken-which-dumps-the-controllers-accumulated-tendril-into-the-pair-for-usdt-and-controlburns-the-pairs-tendril-reserve-by-about-twice-the-sell-amount-with-no-price-or-reserve-guard-the-flash-loan-the-swaps-and-the-tax-triggered-selltoken-path-are-all-reachable-by-a-fresh-contract-with-no-role-so-the-attacker-flash-borrows-306m-usdt-from-the-pancakeswap-infinity-vault-skews-the-pair-with-a-buy-that-the-token-forces-out-to-the-controller-then-one-taxed-sell-makes-the-controller-burn-the-pair-down-to-dust-so-the-untaxed-remainder-of-the-sell-swaps-against-a-near-zero-reserve-and-takes-the-pairs-whole-usdt-balance-flash-loan-repaid-in-the-same-lock)
+
+[20261101 Premia](#20261101-premia---premia-v3-underwritervault-on-arbitrum-resolves-the-pool-it-underwrites-with-_getpooladdress-which-fixes-base-quote-and-oracle-to-the-vault-market-but-lets-the-caller-choose-strike-and-maturity-so-an-attacker-deployed-pool-for-that-market-is-accepted-deploypool-and-underwritervaulttrade-are-both-permissionless-external-nonreentrant-no-role-so-a-buy-forces-the-vault-to-writefrom-the-attacker-pool-posting-the-positions-full-collateral-as-the-short-underwriter-and-handing-the-caller-the-long-for-only-a-tiny-black-scholes-premium-which-the-caller-then-recovers-as-fees-it-holds-lc-range-orders-spread-across-several-operators-at-one-tick-walks-the-pools-market-price-across-that-tick-with-wash-trades-and-the-resulting-per-tick-fee-growth-makes-claim-pay-its-range-order-roughly-the-whole-pool-collateral)
+
+[20261028 ZkLinkNova](#20261028-zklinknova---zklink-novas-l1-arbitrator-authenticates-a-cross-chain-claim-with-a-transient-finalizemessagehash-that-claimmessage-never-clears-and-never-re-checks-per-call-and-the-syncl2txhashrelayer-that-feeds-it-is-public-with-no-role-so-an-attacker-populates-a-valid-transient-hash-with-one-relay-call-then-reuses-it-in-a-second-call-that-points-the-claim-target-at-ethereumgatewaysendmessage-which-runs-zklinksyncbatchroot-under-the-gateway-identity-and-installs-an-attacker-chosen-l2logsroothash-for-a-batch-after-which-withdrawals-finalize-against-forged-proofs-that-the-real-on-chain-verifier-accepts)
+
+[20261027 FenceTranchePool](#20261027-fencetranchepool---a-valinor-digital-tranche-pool-on-avalanche-settles-each-utc-day-by-subtracting-a-scheduled-principal-payment-from-the-borrowers-outstanding-principal-with-no-usdc-actually-repaid-and-draw-checks-the-requested-amount-against-funded-principal-minus-outstanding-principal-so-at-the-day-rollover-the-phantom-reduction-restores-draw-capacity-that-was-already-spent-the-borrower-side-is-permissionless-so-a-fresh-contract-opens-a-facility-naming-itself-as-borrower-funds-the-principal-with-an-aave-flash-loan-and-draws-it-straight-back-out-then-one-utc-day-later-replays-the-identical-draw-calldata-to-pull-the-pools-own-standing-liquidity)
+
+[20261026 SafeApprovalSquat](#20261026-safeapprovalsquat---the-safe-held-standing-unlimited-erc20-approvals-usdc-wavax-wethe-btcb-set-2026-03-07-and-never-revoked-to-a-counterfactual-address-that-was-empty-on-avalanche-that-address-is-the-13th-create-output-of-a-safe-createcall-instance-which-is-itself-the-deterministic-create2-output-of-the-safe-singleton-factory-salt-0-fixed-initcode-an-erc20-approval-is-granted-to-an-address-not-to-a-specific-caller-so-any-fresh-eoa-can-reproduce-the-same-create2-then-create-math-occupy-the-address-and-call-transferfrom-to-spend-the-approvals-with-no-safe-key-signature-or-role)
+
+[20261025 Yapeswap](#20261025-yapeswap---yapeswaps-workersunion-dao-carries-a-zero-quorum-minimumvotes-and-minimumvotesforproposing-are-both-0-and-factoryfeetosetter-held-by-the-dao-timelock-can-re-point-the-factorys-yearn-registry-and-operator-while-each-yapepair-farms-its-reserves-into-whatever-vault-registrylatestvaulttoken-returns-and-credits-every-token-it-ships-out-back-to-farmingtoken-so-its-keepbalance-invariant-erc20-balance--farming-still-holds-after-the-real-tokens-have-left-so-anyone-can-buy-a-dust-amount-of-the-freely-traded-yape-lock-it-for-sqrt-weighted-voting-power-pass-a-proposal-that-moves-feetosetter-to-themselves-through-real-voting-and-the-timelock-swap-in-a-registry-pointing-at-a-vault-they-own-and-force-a-100-rebalance-that-ships-every-pairs-reserves-straight-to-the-attacker)
+
+[20261024 X100Senate](#20261024-x100senate---the-x100-senate-treasury-has-no-snapshot-and-no-timelock-so-applyforsenate-is-permissionless-and-propose-vote-and-execute-run-in-one-block-so-the-attacker-flash-borrows-1942457-usdt-from-aave-buys-38200-x-and-freezes-it-across-two-helper-contracts-to-seize-2-of-3-senate-seats-then-passes-a-dextreasury-v3swap-that-dumps-400000-treasury-x-into-an-attacker-created-pancakev3-pool-at-a-manipulated-price-and-resells-it-on-the-deep-uniswap-pool-repaying-the-flash-loan-for-a-474972603-usdt-net-gain)
+
+[20261020 SliceFundsModule](#20261020-slicefundsmodule---permissionless-entry-point-0x9d2edfac-credits-each-caller-supplied-sources-returned-amount-as-a-deposit-without-verifying-the-modules-balance-rose-then-pays-it-out-of-pooled-reserves-when-the-flag-is-set)
+
+[20261019 Argent](#20261019-argent---an-argent-style-smart-wallet-relays-owner-and-guardian-signatures-through-an-execution-module-that-never-consumes-a-nonce-or-records-the-signed-message-hash-and-whose-signed-deadline-is-unchecked-and-overflows-so-two-signatures-that-authorized-wallet-0xe545-in-2020-and-2021-still-pass-today-and-can-be-resubmitted-by-anyone-and-a-recovery-deadline-setter-whose-attacker-supplied-period-wraps-the-deadline-into-the-past-forces-an-immediate-same-transaction-owner-change-so-the-attacker-flash-borrows-weth-from-balancer-replays-the-old-signatures-to-drive-the-wallets-to-buy-mark-in-a-thin-markweth-pool-while-trading-around-them-and-repeats-across-the-e545-and-5a79-wallets-for-5065592-usdc)
+
+[20261018 AlpsCon](#20261018-alpscon---alpscon-ai-trade-hub-still-trusts-the-canonical-hardhat-default-account-0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266-on-its-onlyverified-whitelist-and-that-accounts-private-key-is-public-so-the-attacker-uses-an-eip-7702-authorization-signed-with-the-known-key-to-delegate-the-account-to-exploit-code-and-pass-every-reward-gate-and-because-each-reward-hub-version-imports-the-previous-versions-balances-through-migrate-and-then-pays-claimserviceresults-against-the-versions-already-accumulated-profitpershare-while-the-fresh-deposits-entryprofitpershare-is-still-zero-a-brand-new-flash-funded-alps-stake-in-the-still-open-v6-hub-is-credited-the-full-historical-reward-history-so-the-attacker-flash-borrows-1027990-usdc-from-aave-buys-and-stakes-alps-imports-the-stake-forward-over-claims-the-rewards-out-of-v7v8v9-unstakes-and-sells-back-and-repays-the-loan-for-a-1522953625-usdc-net-gain)
+
+[20261017 TIPMine](#20261017-tipmine---tipminemine-is-permissionless-its-only-guards-are-a-supply-flag-and-a-once-per-day-timer-that-is-already-open-at-lastminetime-0-and-it-burns-and-pushes-2-of-the-tip-supply-straight-out-of-the-live-tipsol-pancake-pair-through-the-tip-tokens-burnfrompool-and-distributefrompool-each-of-which-force-syncs-the-pair-so-the-pairs-tip-reserve-collapses-while-its-sol-reserve-is-untouched-and-tip-reprices-108x-letting-anyone-holding-tip-sell-it-back-into-the-pool-and-take-the-sol-side-so-the-attacker-deals-in-36k-sol-of-flash-capital-buys-a-little-tip-then-dumps-35121-sol-to-move-most-of-the-pools-tip-onto-its-own-side-calls-the-ungated-mine-to-burn-the-pools-remaining-tip-down-and-sells-the-held-tip-back-for-almost-the-entire-sol-reserve)
+
+[20261017 BiFi](#20261017-bifi---the-idle-bifi-usdt-market-freezes-its-per-block-exchange-rate-and-stores-the-entire-264059-block-inactive-gap-on-the-first-action-then-the-interest-model-charges-that-full-36-day-gap-of-deposit-interest-on-every-later-action-in-the-same-block-at-a-utilization-rate-the-attacker-sets-through-permissionless-deposit-and-borrow-so-the-attacker-flash-borrows-405m-usdt-from-morpho-deposits-it-to-seed-the-frozen-gap-borrows-to-spike-utilization-runs-a-repay-and-withdraw-loop-twice-to-cash-out-the-inflated-deposit-interest-then-repays-the-loan-and-swaps-the-165574-usdt-surplus-to-680572-weth)
+
+[20261015 KolanHook](#20261015-kolanhook---kolanhook-settles-its-escrowed-eth-buy-windows-at-the-same-uniswap-v4-pools-instantaneous-spot-price-with-no-twap-or-bound-and-accept-is-ungated-once-a-window-has-expired-so-the-attacker-flash-borrows-67-weth-from-balancer-swaps-it-to-move-the-kln-spot-then-calls-accept-on-two-expired-windows-it-does-not-own-so-_closewindow-mispositions-their-escrowed-eth-as-single-sided-liquidity-around-the-manipulated-price-and-runs-an-unbounded-buyback-and-reverses-the-swap-back-through-that-freshly-placed-eth-liquidity-before-repaying-the-loan-for-a-1279453-eth-net-gain)
+
+[20261014 UNCXSmartTokenVesting](#20261014-uncxsmarttokenvesting---vestingmanager-pools-every-deposit-of-a-given-token-in-one-contract-and-release-pays-a-slice-of-the-full-contract-balance-over-a-global-share-count-release-debits-that-global-count-but-leaves-the-positions-deposited-shares-in-place-and-cancel-then-debits-the-same-shares-a-second-time-so-the-attacker-flash-borrows-each-token-creates-self-owned-vestings-whose-tranches-are-already-elapsed-and-so-instantly-releasable-releases-and-cancels-soft-helper-vestings-to-shrink-the-share-denominator-while-donating-token-straight-into-the-pool-to-raise-the-balance-then-releases-a-payout-vesting-against-the-corrupted-denominator-and-inflated-balance-to-over-withdraw-the-other-vesters-backing-tokens-across-five-erc-20s)
+
+[20261009 EtherVista](#20261009-ethervista---ethervistapairswap-multiplies-its-two-uint112-reserves-inside-the-k-check-so-on-solidity-0516-the-product-wraps-modulo-2-to-the-112-and-the-check-passes-after-the-real-reserve-product-has-fallen-swap-accepts-only-factoryrouter-the-routersetter-had-just-pointed-that-router-at-the-attackers-contract-and-the-contract-paid-1-wei-of-vista-for-21365578479614736555-weth-then-after-a-permissionless-sync-swapped-4860669107788601981-weth-of-that-haul-for-43855902196275763910452-vista)
+
+[20261009 BitBay](#20261009-bitbay---the-usdcdaiv4vault-_withdraw-liquidity0-branch-pays-the-vault-entire-dai-and-usdc-balance-to-the-caller-with-no-share-weighted-cap-and-reposition-is-permissionless-once-the-tick-is-outside-the-narrow-lp-range-so-the-attacker-deposits-one-wei-for-a-single-share-swaps-the-uniswap-v4-pool-to-push-the-tick-onto-tickupper-calls-reposition-to-recompute-a-position-whose-liquidity-rounds-to-zero-and-leaves-the-pooled-funds-as-raw-balance-then-redeems-that-one-share-to-sweep-the-whole-14838-dai-pool)
+
+[20261008 X7Finance](#20261008-x7finance---x7pioneers-claimrewards-adds-the-unaccounted-eth-balance-delta-into-totalrewards-on-every-call-but-only-refreshes-lastethbalance-when-claimable-is-non-zero-so-calling-it-with-an-empty-tokenids-array-re-counts-the-same-donated-delta-each-time-and-inflates-the-per-token-reward-until-a-single-owned-nft-drains-the-whole-pool-the-2696-eth-donation-supplied-by-a-flash-loan-and-repaid-from-the-drain)
+
+[20261006 SetProtocol ETHMACOAPY](#20261006-setprotocol---a-second-rebalancingsettokenv3-vault-ethmacoapy-hit-by-the-same-permissionless-actualizefee-divceil-rounding-the-attacker-issues-the-rebalancing-set-then-donates-the-residual-base-set-into-the-vault-own-backing-so-the-zero-fee-recompute-bumps-unitshares-from-12253-to-12264-then-redeems-the-same-quantity-for-more-collateral-than-was-deposited-the-116000-weth-issueredeem-size-supplied-fee-free-by-an-aave-v3-fork-flash-loan)
+
+[20261006 SetProtocol](#20261006-setprotocol---actualizefee-is-permissionless-and-recomputes-unitshares-with-a-divceil-even-when-it-mints-zero-fee-rounding-the-backing-collateral-per-share-up-by-one-with-no-fee-actually-taken-so-issuing-the-rebalancing-set-before-the-bump-and-redeeming-the-same-quantity-after-returns-more-collateral-than-was-deposited-the-25044-eth-issueredeem-size-supplied-fee-free-by-a-uniswap-v4-native-eth-flash-accounting-loan)
+
+[20261006 MakerDAOFlipKeeper](#20261006-makerdaoflipkeeper---the-dormant-eth-a-flip-keeper-proxys-drain-selector-has-no-ds-auth-check-so-anyone-can-call-it-to-make-the-keeper-vathope-a-caller-supplied-worker-and-then-deal-its-four-undealt-2020-eth-a-auctions-and-fluxexit-the-freed-200-weth-of-collateral-out)
+
+[20261003 MALT](#20261003-malt---the-maltdai-slp-runs-its-below-peg-price-recovery-inside-swap-before-sending-the-output-pulling-dai-from-the-capital-source-treasury-into-the-pool-then-checks-its-constant-product-invariant-against-the-final-balances-without-separating-the-injected-treasury-dai-from-the-callers-own-input-so-a-negligible-1-dai-swap-is-credited-with-thousands-of-injected-dai-and-releases-a-disproportionate-malt-output)
+
+[20261002 GoldPesa](#20261002-goldpesa---the-gpx-v4-hook-rebalances-protocol-liquidity-inside-beforeswap-via-a-burn-and-take_pair-that-run-in-the-attackers-own-open-poolmanager-unlock-and-never-checks-the-positionmanager-deltas-are-settled-first-so-an-unsettled-mint-debt-parked-in-the-same-unlock-nets-against-the-hooks-burn-credit-and-the-attacker-walks-the-freed-usdc-out)
+
 [20261001 FlashLoopAdapter](#20261001-flashloopadapter---a-safe-module-authenticates-its-caller-by-asking-that-caller-whether-the-module-is-enabled-self-attestation-and-then-makes-an-unconstrained-call-to-a-caller-supplied-router-letting-a-fake-safe-drive-the-adapter-into-draining-real-safes-that-enabled-it)
 
 [20260930 SKYDAO](#20260930-skydao---sell-path-controller-burns-the-pairs-skydao-and-syncs-before-the-net-sell-is-credited-latching-a-near-zero-reserve-that-a-direct-pairswap-drains-for-the-pairs-entire-usdt)
@@ -67,6 +170,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20260926 DAOstack](#20260926-daostack---permissionless-neworganization-lets-an-attacker-hijack-an-existing-reputation-contract-and-drain-the-avatar)
 
 [20260923 PancakeV3SwapHelper](#20260923-pancakev3swaphelper---signed-swap-delta-accounting-error)
+
+[20260921 TheRedVillage](#20260921-theredvillage---ungated-polygontrvrouter-forwardrequest-relays-an-attacker-supplied-upgradeto-through-the-routers-_authorizeupgrade-role-on-the-seasonservice-uups-proxy-installing-a-malicious-implementation-that-uses-the-proxys-trvzookeeper-roles-to-pull-every-players-approved-weth-and-sweep-the-vault)
 
 [20260921 DoinGud](#20260921-doingud---acceptoffer-replay-via-missing-offer-cleanup-on-the-amount0-path)
 
@@ -151,6 +256,14 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20260805 StrongBlock](#20260805-strongblock---governance-takeover-of-an-abandoned-governor)
 
 [20260803 AIC](#20260803-aic---pair-skim--reserve-mismatch-exploit-flash-swap-leveraged)
+
+[20260802 MOKE](#20260802-moke---settle-txorigin-check-lets-any-eoa-latch-a-manipulated-mokeusdt-price-then-claim-mints-inflated-moke-against-it)
+
+[20260728 LULA](#20260728-lula---rental-reward-claims-call-lularecycle-which-moves-up-to-a-third-of-the-pairs-lula-to-rental-and-syncs-with-no-usdt-leaving-so-after-a-buy-routed-to-the-fee-excluded-owner-bypasses-buyenabled-the-claims-drain-the-pairs-lula-reserve-and-4999-lula-buys-back-the-pushed-usdt-plus-the-pools-liquidity)
+
+[20260716 CrowdRingCircle](#20260716-crowdringcircle---sell-destroy-path-burns-crc-out-of-the-pair-on-any-non-exempt-sell-collapsing-the-reserve-so-a-follow-up-swap-drains-the-pools-usdt)
+
+[20260716 PerpetualProtocol](#20260716-perpetualprotocol---v2-curie-unguarded-orderbook-funding-growth-update-lets-anyone-poison-cached-funding-draining-the-vault)
 
 [20260706 SummerFi](#20260706-summerfi---fleetcommander-nav-inflation-via-depegged-xusd)
 
@@ -302,6 +415,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [20260319 Revamp](#20260319-revamp---reward-accounting-drain)
 
+[20260317 dTRINITY dLEND](#20260317-dtrinity-dlend---empty-market-liquidityindex-inflation)
+
 [20260316 unverified](#20260316-unverified---checkoutpool-old-boc-missing-access-control)
 
 [20260315 Venus THE](#20260315-venus-the---borrowbehalf--donation-attack)
@@ -339,6 +454,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20251104 Moonwell](past/2025/README.md#20251104-moonwell---faulty-oracle)
 
 [20251103 BalancerV2](past/2025/README.md#20251103-balancerv2---precision-loss)
+
+[20251102 BTS](past/2025/README.md#20251102-bts---public-swaptokensforusdt-with-minimum-out-0-on-a-dividend-contract)
 
 [20251020 SharwaFinance](past/2025/README.md#20251020-sharwafinance---post-insolvency-check)
 
@@ -862,6 +979,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [20240512 TGC](past/2024/README.md#20240512-tgc---business-logic-flaw)
 
+[20240512 PATTON](past/2024/README.md#20240512-patton---token-sells-its-own-tax-balance-inside-a-transfer-with-minimum-out-0)
+
 [20240510 GFOX](past/2024/README.md#20240510-gfox---lack-of-access-control)
 
 [20240510 TSURU](past/2024/README.md#20240510-tsuru---insufficient-validation)
@@ -902,6 +1021,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [20240414 Hackathon](past/2024/README.md#20240414-hackathon---business-logic-flaw)
 
+[20240413 YZZ](past/2024/README.md#20240413-yzz---dividend-share-set-from-the-current-balance-with-no-holding-time)
+
 [20240412 FIL314](past/2024/README.md#20240412-fil314---insufficient-validation-and-price-manipulation)
 
 [20240412 SumerMoney](past/2024/README.md#20240412-sumermoney---reentrancy)
@@ -927,6 +1048,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20240329 PrismaFi](past/2024/README.md#20240329-prismafi---insufficient-validation)
 
 [20240328 LavaLending](past/2024/README.md#20240328-lavalending---business-logic-flaw)
+
+[20240327 MOON](past/2024/README.md#20240327-moon---burntoholder-pays-bnb-at-the-pairs-spot-quote)
 
 [20240325 ZongZi](past/2024/README.md#20240325-zongzi---price-manipulation)
 
@@ -961,6 +1084,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20240228 Seneca](past/2024/README.md#20240228-seneca---arbitrary-external-call-vulnerability)
 
 [20240228 SMOOFSStaking](past/2024/README.md#20240228-smoofsstaking---reentrancy)
+
+[20240226 BabyBurn](past/2024/README.md#20240226-babyburn---burntoholder-pays-bnb-at-the-pairs-spot-quote)
 
 [20240223 Zoomer](past/2024/README.md#20240223-zoomer---business-logic-flaw)
 
@@ -1031,6 +1156,10 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20240102 MIC](past/2024/README.md#20240102-mic---business-logic-flaw)
 
 [20240102 RadiantCapital](past/2024/README.md#20240102-radiantcapital---loss-of-precision)
+
+[20240102 ChannelsFinance02](past/2024/README.md#20240102-channelsfinance02---zero-ctoken-mints-inflate-the-exchange-rate-of-an-lp-collateral-market)
+
+[20240102 UnverifiedContr_0xd85d3c](past/2024/README.md#20240102-unverifiedcontr_0xd85d3c---public-swap-function-trades-the-contracts-wbnb-at-the-pushed-pool-price)
 
 [20240101 OrbitChain](past/2024/README.md#20240101-orbitchain---incorrect-input-validation)
 
@@ -1152,6 +1281,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [20231022 OpenLeverage](past/2023/README.md#20231022-openleverage---business-logic-flaw)
 
+[20231019 ETF](past/2023/README.md#20231019-etf---unprotected-manualdeposit-credits-rewards-that-were-never-deposited)
+
 [20231019 kTAF](past/2023/README.md#20231019-ktaf---compoundv2-inflation-attack)
 
 [20231018 HopeLend](past/2023/README.md#20231018-hopelend---div-precision-loss)
@@ -1179,6 +1310,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20230929 DEXRouter](past/2023/README.md#20230929-dexrouter---arbitrary-external-call)
 
 [20230926 XSDWETHpool](past/2023/README.md#20230926-xsdwethpool---reentrancy)
+
+[20230925 WAX](past/2023/README.md#20230925-wax---burnforeth-pays-eth-at-the-pairs-spot-price)
 
 [20230924 KubSplit](past/2023/README.md#20230924-kubsplit---pool-manipulation)
 
@@ -1858,6 +1991,569 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261218 SKC - Pair SKC removed by earlier sale volume, then the pair WBNB bought out
+
+### Lost: ~110.97 WBNB (~48.1K USD) from the SKC/WBNB pair (attacker netted 38.4977 WBNB)
+
+```sh
+forge test --contracts ./src/test/2026-12/SKC_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[SKC_exp.sol](src/test/2026-12/SKC_exp.sol)
+### Link reference
+
+https://x.com/exvulsec/status/2133888093392683341
+
+---
+
+### 20261216 TheCryptSpace - Dividend payout swaps with no minimum output and can be triggered by anyone
+### Lost: ~1.5 BNB (60 holders' 1.6706 BNB of dividends bought 34,229 ALU instead of 347,815; attacker kept 0.8897 WBNB)
+```sh
+forge test --contracts src/test/2026-12/TheCryptSpace_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[TheCryptSpace_exp.sol](src/test/2026-12/TheCryptSpace_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2133556388773458021
+
+---
+
+### 20261216 PositionExchange - Order book refunds a filled buy order left marked as resting across a bitmap word boundary
+### Lost: 779.79 BUSD (all the BUSD of the USDT/BUSD PairManager; attacker kept 701.59 BUSD + 4.83 USDT)
+```sh
+forge test --contracts src/test/2026-12/PositionExchange_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[PositionExchange_exp.sol](src/test/2026-12/PositionExchange_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2133556068785717506
+
+---
+
+### 20261216 FCNY - FCNY collateral oracle manipulation: the vault prices deposited FAIR collateral from the PancakeSwap V3 CAKE/FAIR pool instant slot0 spot (no TWAP, no deviation guard), while FCNY itself is priced on a 30-minute TWAP. A CAKE-funded swap pumps the pool spot so a dust FAIR deposit (0.0000881 FAIR, maxMintable about 0.0000588 FCNY at the honest spot) reports maxMintable of about 316 trillion FCNY. The attacker flash-borrows 2000 CAKE from the CAKE/WBNB V3 pool, pumps the spot down to sqrtPriceX96 8e19, mints 628,740 FCNY through the public mintFCNY path against the inflated valuation, sells the FAIR back so the price reverts, repays the flash loan, then dumps the FCNY across about 8 DEX pools into USDT. No privileged role is used
+
+### Lost: 16,225.956638 USDT realized in the first tx (628,740 FCNY minted against ~0.0000881 FAIR of collateral)
+
+
+```sh
+forge test --contracts ./src/test/2026-12/FCNY_exp.sol -vvv --evm-version shanghai
+```
+#### Contract
+[FCNY_exp.sol](src/test/2026-12/FCNY_exp.sol)
+### Link reference
+
+https://bscscan.com/tx/0xb9c35d1edd15e8ace0b4484a849bbd2af52e29e477ac458e1692137a245119e7
+
+---
+
+### 20261216 Meshswap - Stale lending oracle overvalues leveraged LP collateral
+
+### Lost: 13.03 WETH lent against ~11.3 WETH of LP (1.43 WETH to the attacker)
+
+```sh
+forge test --contracts ./src/test/2026-12/Meshswap_exp.sol -vvv
+```
+
+#### Contract
+[Meshswap_exp.sol](src/test/2026-12/Meshswap_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222602755957032
+
+---
+
+### 20261215 Lo0p - lo0p is a lending AMM built as a Uniswap v4 hook (LendingHookV2) that lends ETH out of its own LOOP/ETH pool. borrow() values LOOP collateral at the pool instant getSlot0 spot price and lends 40% of that value, guarded only by a same-block lockout (lastSwapBlock), so waiting one block after moving the price defeats it. Two more defects compound it: an exact-output sell skips the 1% afterSwap fee because afterSwap returns early on amountSpecified >= 0, and liquidate() only rate-limits against lastLiquidationBlock, not swaps earlier in the same block, which enables same-tx self-liquidation. The attacker funds about 73 ETH through an Aave v3 credit-delegation borrow held across blocks (not a flash loan), buys 672,000 LOOP (about 67% of supply) with roughly 72.1 ETH via an exact-output swap to pump the spot, waits three blocks to clear the lockout, posts 485,000 LOOP as collateral that the inflated spot values at about 151 ETH so the hook lends about 60.5 ETH, exact-output sells 33 ETH out of the pool fee-free to crash the price, then self-liquidates the now-underwater position in the same tx so the hook dumps the 485,000 LOOP collateral into the drained pool and recovers only about 2.35 ETH against the roughly 60.5 ETH debt, and finally repays the Aave loan netting about 19.2 ETH. Ownership is renounced and every entrypoint used is public and permissionless
+
+### Lost: ~96.26 ETH gross from the LOOP/ETH pool (attacker nets ~19.2 ETH, ~$26.5K)
+
+
+```sh
+forge test --contracts ./src/test/2026-12/Lo0p_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[Lo0p_exp.sol](src/test/2026-12/Lo0p_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0x68712a8af99bbefe16c6be049830d664b6a2ff2459b8b5c3073df3e1f57dd2db
+
+---
+
+### 20261215 SOLAURUM - Token burns its own pair reserve after every sale through a public sell helper
+### Lost: 486.88 SOL (BEP-20 SOL, the pair's whole SOL reserve; attacker kept 455.87 SOL + 47.62 USDT)
+```sh
+forge test --contracts src/test/2026-12/SOLAURUM_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[SOLAURUM_exp.sol](src/test/2026-12/SOLAURUM_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2132856291983040822
+
+---
+### 20261215 YYDS - Spot price manipulation of a treasury-backed trading proxy
+### Lost: ~69.1K USDT (69,121.66 USDT, swapped to 161.85 BNB)
+```sh
+forge test --contracts src/test/2026-12/YYDS_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[YYDS_exp.sol](src/test/2026-12/YYDS_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2132822151648657542
+
+---
+### 20261214 Jarvis - Lending module books collateral from maxWithdraw while the vault is drained
+
+### Lost: ~8.3K USDC of LP collateral (1,000.88 USDC to the attacker)
+
+```sh
+forge test --contracts ./src/test/2026-12/Jarvis_exp.sol -vvv
+```
+
+#### Contract
+[Jarvis_exp.sol](src/test/2026-12/Jarvis_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133170384258371996
+
+---
+
+### 20261214 RootNFTStaking - Reentrancy in withdraw repeats a reward inflated by sending in WBNB
+
+### Lost: 7.355 WBNB (~3.3K USD, the staking contract's whole WBNB balance)
+
+```sh
+forge test --contracts ./src/test/2026-12/RootNFTStaking_exp.sol -vvv
+```
+
+#### Contract
+[RootNFTStaking_exp.sol](src/test/2026-12/RootNFTStaking_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222287130415203
+
+---
+
+### 20261214 ATR - LP dividend claimed again from every fresh address the LP is moved to
+
+### Lost: ~3.37K USDT (3,378.44 USDT from the ATR/USDT pair in two transactions; 3,369.54 USDT to the attacker)
+
+```sh
+forge test --contracts ./src/test/2026-12/ATR_exp.sol -vvv
+```
+
+#### Contract
+[ATR_exp.sol](src/test/2026-12/ATR_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133221269965521158
+
+---
+
+### 20261210 PREDICT - PREDICT on BNB Chain is a non-standard ERC20 whose verified source imports a file named @openzeppelin/contracts@5.7.0/token/ERC20/ERC20.sol that is not the real OpenZeppelin ERC20: its only change is the balanceOf view, which returns the real balance when _balances[account] is at least 800,000e18 and returns 0 otherwise, while transfer and _update keep real balances intact. Uniswap v4 settles ERC20 debts by difference, crediting a payer balanceOf(PoolManager) after a transfer minus the value sync() snapshotted before it, and both reads go through PREDICT's trojaned balanceOf. At the attack block the PREDICT/BNB pool (currency0 native BNB, currency1 PREDICT, fee 75, tickSpacing 1, no hook) holds 1,151,981.020357906994052522 PREDICT in the PoolManager, above the cliff, so it reads truthfully. Inside one unlock the attacker sells that entire PREDICT reserve for 14.599298967413452269 native BNB, then covers the PREDICT debt with two sync/settle cycles: each borrows PREDICT from the PoolManager with take() so its real balance drops just below 800,000 and balanceOf reads 0, snapshots 0 with sync(), returns the borrowed PREDICT so the manager is back above the cliff, and settle() then credits the manager's whole real balance against a near-zero net deposit; the two credits sum to exactly the swap debt, so the PREDICT delta closes at zero while the manager's real PREDICT balance is left untouched. take(), the swap and settle() are all permissionless inside unlock, so the threshold-crossing PREDICT is a flash borrow from the PoolManager itself, not a privileged holding, and no PREDICT is minted to the attacker. The attacker takes the 14.599298967413452269 BNB and keeps it
+### Lost: 14.599298967413452269 BNB on the single constructor tx (the 1,245 later copycat swaps that drained the refilled pool are out of scope); this PoC asserts the measured on-chain figure. Forking BNB Chain one block before the exploit tx (parent of block 138432319) inherits the real pre-attack pool: 1,151,981.020357906994052522 PREDICT and the live price. A fresh contract drives the real verified PREDICT token and the real Uniswap v4 PoolManager through unlock -> swap -> take/sync/transfer/settle with typed calls, reproducing 14.599298967413452269 BNB to the wei. The 800,000-PREDICT balanceOf cliff comes entirely from PREDICT's own deployed code; there is no vm.store, no vm.mock, no vm.prank of the token or the manager, and no deal() of PREDICT. The test asserts the attacker EOA and the attack contract both start with zero PREDICT and that the manager's real PREDICT balance is unchanged at the end, isolating v4 difference settlement reading the token's threshold-gated balanceOf as the drain vector
+```sh
+forge test --contracts src/test/2026-12/PREDICT_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[PREDICT_exp.sol](src/test/2026-12/PREDICT_exp.sol)
+
+---
+### 20261210 SpaceDog - Vault re-executes the same pending order on every empty call
+
+### Lost: 52 SPCXB from the vault (~6.5K USDT, 6,480.59 USDT to the attacker)
+
+```sh
+forge test --contracts ./src/test/2026-12/SpaceDog_exp.sol -vvv
+```
+
+#### Contract
+[SpaceDog_exp.sol](src/test/2026-12/SpaceDog_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133111441993679289
+
+---
+
+### 20261207 Xave - Xave Finance's FXPool on Polygon prices each swap leg from the pool's instant token balances plus a Chainlink parity reference and exposes originSwap (exact in) and targetSwap (exact out) with no bid/ask consistency or deviation/TWAP guard tying the two directions together, so on the live pool state the two prices disagree: a targetSwap that buys the non-USDC token costs about 92.9% of what an originSwap selling the same amount back pays out, and a buy-then-sell round trip on one pool nets a positive USDC spread; targetSwap, originSwap and the Balancer V2 flash loan are all permissionless, so the attacker flash-borrows USDC from the Balancer Vault and loops the round trip to skim the spread each pass before repaying the loan, across two pools in two separate incidents, the HLP/tagPHP-USDC pool for about 16,978 USDC and the XSGD:USDC pool for about 32,476 USDC
+### Lost: ~$49.5K USD across the two incidents (~16,978 USDC on the HLP/tagPHP-USDC pool and ~32,476 USDC on the XSGD:USDC pool); this PoC asserts the measured on-chain figures. Two test functions fork Polygon at the parent block of each exploit tx (98643267 for the HLP/tagPHP-USDC pool, 98642725 for the XSGD:USDC pool) so pool reserves and the Chainlink parity oracle are the real pre-exploit state. A named attacker contract takes a real Balancer V2 USDC flash loan (300,000 USDC for incident A, 25,000 USDC for incident B, with no USDC dealt) and loops a buy-then-sell round trip built from typed originSwap/targetSwap calls on the real forked pool: incident A runs 20 round trips of 2,000,000 PHP exact-out and nets 16,979.54 USDC, incident B runs 85 round trips of 20,900 XSGD exact-out and nets 32,476.19 USDC, each after the flash loan is repaid in full. No raw attacker calldata is replayed, no vm.mock, no vm.store and no vm.prank of the pool or oracle identity. The spread would be zero if targetSwap and originSwap were priced consistently against each other, which isolates the missing cross-direction consistency check as the drain vector
+```sh
+forge test --contracts src/test/2026-12/XaveFinanceFXPool_exp.sol -vvv
+```
+#### Contract
+[XaveFinanceFXPool_exp.sol](src/test/2026-12/XaveFinanceFXPool_exp.sol)
+
+---
+### 20261207 BAKStaking - Inviter reward counts a flash-loaned invitee stake for the whole time since the last claim
+
+### Lost: 3,583.69 DOT (~1.8K USD, the staking contract held 3,583.99 DOT)
+
+```sh
+forge test --contracts ./src/test/2026-12/BAKStaking_exp.sol -vvv
+```
+
+#### Contract
+[BAKStaking_exp.sol](src/test/2026-12/BAKStaking_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222450565615935
+
+---
+
+### 20261204 MaverickBinPool02 - Same bin accounting flaw on two more pools
+
+### Lost: 267.63 USDT and 0.1467 ETH
+
+```sh
+forge test --contracts ./src/test/2026-12/MaverickBinPool02_exp.sol -vvv
+```
+
+#### Contract
+[MaverickBinPool02_exp.sol](src/test/2026-12/MaverickBinPool02_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222772788838461
+
+---
+
+### 20261204 MaverickBinPool - Swap pays out of several bins but debits only one
+
+### Lost: ~552 USDT
+
+```sh
+forge test --contracts ./src/test/2026-12/MaverickBinPool_exp.sol -vvv
+```
+
+#### Contract
+[MaverickBinPool_exp.sol](src/test/2026-12/MaverickBinPool_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222772788838461
+
+---
+
+### 20261203 BitCat - Reward LP paid by LP balance at payout time through zero-amount transfers
+
+### Lost: ~4.3K USD to the attacker (2,600.80 USDT in, 6,942.42 USDT out over 107 transactions); 854.76M of the 925.34M reward LP taken
+
+```sh
+forge test --contracts ./src/test/2026-12/BitCat_exp.sol -vvv
+```
+
+#### Contract
+[BitCat_exp.sol](src/test/2026-12/BitCat_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222103772229809
+
+---
+
+### 20261203 ORAC - Public recyclePair burns the pair reserve once per missed day in one transaction
+
+### Lost: ~2.27K USDT (2,270.35 USDT from the ORAC/USDT pair)
+
+```sh
+forge test --contracts ./src/test/2026-12/ORAC_exp.sol -vvv
+```
+
+#### Contract
+[ORAC_exp.sol](src/test/2026-12/ORAC_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133221557904560403
+
+---
+
+### 20261202 PeakDeFi - PeakDeFi's PeakDeFiFund on Ethereum pays a cycle's referral commission as totalCommissionOfCycle(c) times the referrer's peakReferralToken balanceOfAt(managePhaseEndBlock(c)) over totalSupplyAt(managePhaseEndBlock(c)), and managePhaseEndBlock(c) is set to block.number when nextPhase() closes cycle c, so the referral-weight snapshot for the just-closed cycle is the current block; depositUSDC(amount, referrer) mints the referrer peakReferralToken in proportion to the deposit, and because the MiniMe snapshot is read at the current block it counts a deposit made in the same block toward the already-closed cycle's weight; nextPhase, Morpho's flash loan, depositUSDC with a caller-chosen referrer, peakReferralRedeemCommissionForCycle and withdrawUSDC are all permissionless, the referrer auto-registers and needs no PEAK stake, so the attacker closes cycle 19, flash-borrows 50M USDC from Morpho, deposits it to mint its referrer about 99.9995% of the referral supply, redeems cycle 19 for essentially the whole ~33.8K USDC commission pool, withdraws the 50M principal to burn the referral weight and repays the loan, keeping ~15.2K USDC and ~1.07 ETH while the commission leftover is paid to the protocol's own market wallet
+### Lost: ~$33.8K USD referral pool drained, of which the attacker kept ~$15.2K USDC + ~1.07 ETH (the ~$16.9K remainder was paid to the protocol's own market wallet as commission leftover, not attacker profit). This PoC asserts the measured on-chain figures. Forking the mainnet alias one block before the exploit tx (block 26556846) and inheriting the settled victim state, one fresh contract calls nextPhase() to close cycle 19, takes a real 50M USDC Morpho Blue flash loan, depositUSDC(50M, referrer) in that same block to mint its caller-chosen referrer about 99.9995% of the peakReferralToken supply, redeems cycle 19 through peakReferralRedeemCommissionForCycle for essentially the whole ~33.8K USDC commission pool, then withdrawUSDC burns the referral weight and returns the principal to repay the loan. Measured profit 15,218.95 USDC + 1.068324894159664321 ETH, matching the on-chain 15,218.44 USDC + 1.0677 WETH; the referrer auto-registers via the regUser modifier with no PEAK stake, and nextPhase, the flash loan, depositUSDC, the redeem and withdrawUSDC are all permissionless. Typed interface calls on the real verified PeakDeFi contracts, a real Morpho flash loan, no vm.mock, no vm.store, no vm.prank of a protocol identity and no load-bearing deal(). A negative control runs a fresh referrer that never made the deposit and its cycle-19 redeem pays 0, isolating the same-block deposit against the current-block MiniMe snapshot as the drain vector
+```sh
+forge test --contracts src/test/2026-12/PeakDeFi_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[PeakDeFi_exp.sol](src/test/2026-12/PeakDeFi_exp.sol)
+
+---
+### 20261129 EOS - EOS (EyeOnTheSky) is a reflection BEP20 on BNB Chain whose public burn(uint256) forwards straight to _burn(msg.sender, value), which bounds value by the caller's r-space balance _rOwned (real balances are stored scaled by a rate on the order of 1e53) but subtracts that same raw value from the t-space total supply _tTotal; because any non-zero EOS balance has an _rOwned far larger than the whole t-space supply, a holder of dust EOS can pass a value near _tTotal, drive _tTotal to about 1, spike the reflection rate and collapse the EOS/WBNB pair's balanceOf (its _rOwned over the rate) to 1 wei; burn, the pair's sync and the pair's swap are all public with no role or whitelist, so the attacker burns once to collapse the pair's EOS reserve, calls pair.sync() to bake the deflated reserve in, burns a tiny amount more to flip the _getCurrentSupply guard and reflate the pair's own balance back above the now-stale reserve, then calls pair.swap for the pair's whole WBNB, where the reflated balance over the stale reserve is credited as amount0In and satisfies the constant-product check, taking 124.70 WBNB while spending none
+### Lost: ~$68.7K USD reported (estimate); this PoC asserts the measured on-chain figure. Forking the bsc alias one block before the exploit tx (block 136510890) and inheriting the settled EOS/WBNB pair (681556.43 EOS / 124.70 WBNB) and the attacker's real pre-held EOS, the attack is replayed with typed calls on the real verified contracts: burn(692849680681943412647198) collapses _tTotal and drops the pair's EOS balance to 1 wei, pair.sync() bakes reserve0 = 1 in, burn(3) reflates the pair's balance to 6821.34 EOS while the cached reserve stays 1, and pair.swap(0, reserve1-1) pays out the pair's entire WBNB. Measured profit 124.702548070145220571 WBNB, with zero WBNB spent. The attacker's EOS seed is genuine permissionlessly-acquired state: the holder contract bought EOS on a DEX in 2021 (block 7615321) when the token's transfer fee was 0. The token now carries a 600x fee that underflows and reverts every taxed transfer, so the seed cannot be re-bought from the pool today; the PoC therefore seeds only the attacker's real on-chain EOS and never deal()s EOS, with no vm.store, no vm.mock and no vm.prank of a protocol identity. A negative control runs the same drain swap without the burn manipulation and the pair rejects it for having no input, netting zero, which isolates the reflection-burn unit confusion as the drain vector
+```sh
+forge test --contracts src/test/2026-11/EOS_exp.sol -vv
+```
+#### Contract
+[EOS_exp.sol](src/test/2026-11/EOS_exp.sol)
+
+---
+### 20261127 SVT - SVT (SVTv2) is a fee-on-transfer BEP20 on BNB Chain whose sell path deflates its own PancakeSwap SVT/WBNB pool: every taxed sell calls _burnFromPool, which burns SVT straight out of the pair's balance (up to 3% of the pair per sell, capped by a 90,000 SVT BURN_TARGET and a 100 SVT floor) and then calls pair.sync(), so burning the pool's SVT reserve while the WBNB reserve is untouched pushes the SVT price up with no WBNB paid; the token's only anti-flash guard, _wbnbAboveReserve, gates buys and does nothing about the sell-side reserve burn; the attacker flash-borrows 112.5 WBNB from Moolah, buys ~39,100 SVT while the pool is full, runs 185 tiny sells that each burn ~3% of the remaining reserve and skim the pushed SVT into the router so the stock is preserved, collapsing the reserve from 75,085 to ~128 SVT while WBNB stays flat, then dumps the ~37,991 SVT stock into the SVT-starved pool to drain its WBNB to ~0.73 and repays the loan; the phase-1 quota gate on buys is bypassed by buying with the swap recipient set to the router so it is not seen as a buy, and flashLoan, the swaps, the sell-side burn and the skim are all reachable by a fresh contract with no role, whitelist or key
+### Lost: ~$56.7K USD reported (estimate); this PoC asserts the measured on-chain figures. Forking the bsc alias one block before the exploit tx (block 135822760) and inheriting the settled pool (75,085 SVT / 103.17 WBNB, phase 1 with the quota gate live), a fresh contract takes a real 112.499 WBNB Moolah flash loan, buys 39,100.000000000000007762 SVT by routing the swap recipient to the PancakeRouter so the token does not see a buy (no quota, no 3% tax, no anti-flash guard) and sweeping the router with a removeLiquidity call, runs 185 sell-and-skim rounds that drive the pool SVT reserve from 75,085 down to 128.497570260136666171 while the WBNB reserve holds, then dumps the stock to drain the pool's WBNB to 0.728440940897613394 and repays the loan. Measured profit kept 102.437715467240565497 WBNB, against the on-chain 102.436390926578912251 (a 0.0013 WBNB drift from the fresh LP seed), with the pool left holding 0.728 WBNB. Typed interface calls on the real verified contracts, no vm.mock, no vm.store, no vm.prank of a protocol identity, no opaque calldata replay, and no deal() of borrowed capital; the only deal() is a 1 SVT (about $0.0014) own-capital seed for the dust LP ticket that drives the router sweep, immaterial next to the ~102 WBNB taken and not a source of the drain. A negative control runs the identical buy and dump with no burn loop in between and the round trip returns 112.23 WBNB of the 112.50 put in, unable to repay a loan, isolating the sell-side reserve burn as the drain vector
+```sh
+forge test --contracts src/test/2026-11/SVT_exp.sol --evm-version cancun -vv
+```
+#### Contract
+[SVT_exp.sol](src/test/2026-11/SVT_exp.sol)
+
+---
+### 20261124 BiswapPoolV3 - BiswapPoolV3 is an iZiSwap-style discretized-liquidity DEX whose burn() delegates to LiquidityModule.burn, which always calls _updateLiquidity with a negative delta to remove the burnt liquidity from the position record and the per-point deltas, but only decrements the pool's active liquidity state.liquidity inside an if (withRet.yc > 0 || withRet.xc > 0) block, where yc and xc are the amounts withdrawn at the current price point; when a position sits at an extreme low point and is burnt in pieces small enough that withdrawnLiquidityY * sqrtPrice_96 / 2**96 floors to zero (with the X leg zero because liquidityX is zero), both yc and xc are zero and the block is skipped, so the position liquidity leaves accounting while state.liquidity keeps it as phantom active liquidity that a later swap converts into the pool's real tokens; mint, burn and swap are all external with only a reentrancy lock and no role or whitelist, so the attacker flash-borrows WBNB, swaps it into the pool to push the price to the extreme low point, mints a position across that point, burns it in ten rounding-to-zero slices, then swaps back against the phantom liquidity to pull the pool's WBNB and BUSD out
+### Lost: ~$51K USD reported by SlowMist (estimate); this PoC asserts the measured on-chain token amounts. Forking one block before the exploit tx (block 135526419) and inheriting the settled victim state (pool holds 0.3372 WBNB + 51,075 BUSD, state.liquidity 0, currentPoint 224000), a fresh attacker contract flash-borrows 11,283 WBNB from the real PancakeV3 USDT/WBNB pool, swapX2Y dumps it into the victim pool to drive currentPoint to -400001 and take ~50,994 BUSD out, mints a 4,847,000,000 liquidity position over [-400050, -400000] for ~500 wei of BUSD, burns it in ten slices of 484,700,000 that each withdraw zero at the current point, and swapY2X against the resulting phantom liquidity pulls the pool's WBNB back out for ~63k wei of BUSD; the flash fee is topped up with a small BUSD to WBNB swap on PancakeV2 and the loan repaid in the same callback. state.liquidity is 4,847,000,000 after the mint and still 4,847,000,000 after the ten burns, confirming the phantom, and the attacker contract keeps 50,159 BUSD of profit while the pool is left with dust. No vm.mock, no vm.store, no vm.prank of any protocol identity; the only deal() is a ~500 wei BUSD own-capital seed for the mint, and the borrowed WBNB is a real flash loan. A negative control burns the same 4,847,000,000 in one full-size call, where the current-point withdrawal is nonzero, so state.liquidity is correctly decremented to 0 and no phantom remains, isolating the rounding-to-zero burn as the defect
+```sh
+BSC_RPC=<bsc archival rpc> forge test --contracts src/test/2026-11/BiswapPoolV3_exp.sol -vv
+```
+#### Contract
+[BiswapPoolV3_exp.sol](src/test/2026-11/BiswapPoolV3_exp.sol)
+
+---
+### 20261121 Aramid - Aramid's Algorand/Voi to Base bridge pays out a cross-chain transfer through claim(uint64 id, bytes srcTx, (uint32,bytes,uint256,bytes) proof, uint32 chainId, address token, uint256 amount, address recipient, bytes note, bytes[] signatures), where the two validator signatures authenticate only the transfer fields (id, srcTx, chainId, token, amount, recipient, note) and not the proof tuple, while the duplicate-claim guard keys on data that includes that unsigned tuple; a fresh submitter reuses one real transfer's two on-chain signatures verbatim and replays the claim, mutating only the unsigned proof tuple's ABI encoding on each call so the guard sees a new key every time while the signatures keep validating, and because the recipient is a signed field every replay pays the same recipient out of the bridge's pre-minted locked aVOI supply (type(uint256).max), so one authorized transfer is paid 16 times to drain 1,596,801,600 aVOI which is then dumped into the Uniswap v3 aVOI/USDC pool for USDC; claim is permissionless so a fresh contract holding only public on-chain signatures drains the bridge with no validator key
+### Lost: multi-chain loss reported in the millions (unbacked aVOI redeemed for ALGO on the Voi/Algorand side); this PoC asserts the measured Base-side figures. Forking one block before the first claim (block 60542657), a fresh contract constructs 16 claims from the one authorized transfer's logical inputs (its signed fields, its source id, its 78-byte proof payload) and the two public validator signatures lifted from one on-chain claim, each claim a distinct non-canonical encoding of the unsigned proof tuple, and releases 99,800,100 aVOI per call for 1,596,801,600 aVOI drained from the bridge to the signed recipient; a 17th verbatim resubmission of the first claim reverts, showing the duplicate guard is active and keys on the decoded proof rather than being absent. The released aVOI is then sold into the real Uniswap v3 pool for 3,564.80 USDC. Only the two signatures are taken verbatim from chain (they are public); every claim is built here from the logical inputs, with no mock, no vm.store, no forged signature and no validator prank; the only impersonation is the signed recipient EOA for the dump leg
+
+forge test --contracts src/test/2026-11/Aramid_exp.sol --evm-version cancun -vv
+
+[Aramid_exp.sol](src/test/2026-11/Aramid_exp.sol)
+
+### 20261118 sBOLD - K3 Capital's sBOLD is an ERC4626 vault over Liquity V2 BOLD stability pools whose permissionless swap() routes collateral to BOLD through a fixed 1inch v6 adapter using caller-supplied calldata, and SwapLogic._execute only checks that the vault's BOLD balance rose by at least minOut without verifying the adapter actually consumed the collateral it approved; 1inch v6's generic swap(executor, desc, data) lets the caller pass an arbitrary executor, so the attacker points it at their own contract and delivers BOLD from a flash-loan-funded Liquity trove while the approved collateral is left in place or pulled straight back out; each cycle deposits 9M BOLD for cheap shares, pre-funds 4 WETH that totalAssets then counts as collateral, injects BOLD through a dummy-srcToken swap on the WETH pool to lift the share price, redeems the shares at the inflated rate, and pulls the 4 WETH back out through the first swap's residual approval on the wstETH pool, keeping accounted collateral under the vault's 7,500 BOLD cap; eight cycles skim ~21,480 BOLD of depositors' funds, which the attacker then redeems through Liquity V2's CollateralRegistry into WETH, wstETH and rETH so the realized profit is collateral; deposit, mint, redeem and swap are all public, so a fresh contract drains depositors' funds with no role
+### Lost: ~$3.43M USD headline across ~34 txs (estimate). This PoC forks one block before the example exploit tx (block 26441928) and reconstructs one representative tx with a fresh contract and typed interface calls on the real contracts, no vm.mock, no vm.store, no vm.prank of any protocol identity and no deal() of borrowed capital: a real 10k wstETH Morpho flash loan and a real WETH Balancer flash loan fund a genuine Liquity V2 openTrove drawing 9.01M BOLD, then eight cycles of deposit, an injecting swap on the WETH pool through the real 1inch v6 router with a self-deployed executor, redeem, and a WETH-recovering swap on the wstETH pool run the drain, after which the trove is closed, both flash loans are repaid, and the ~21,480 BOLD skim is redeemed through Liquity V2's CollateralRegistry into collateral. It reconciles to the on-chain tx to the wei: the attacker nets +4.219135 WETH, +5.768363 wstETH and +0.388633 rETH with BOLD netting 0, matching the on-chain transfers and the on-chain redeemCollateral(21480.30 BOLD) call, while sBOLD's share price falls from 1.0961 to 1.0881. A negative control shows a plain deposit then redeem of 8M BOLD returns 7,999,999 BOLD with no profit, isolating swap() as the drain vector
+```sh
+forge test --contracts src/test/2026-11/sBOLD_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[sBOLD_exp.sol](src/test/2026-11/sBOLD_exp.sol)
+
+### 20261116 MOREDeFi - MORE Markets is an Aave v3 fork on Flow EVM where ankrFLOW and WFLOW share a correlated e-mode category (id 1) with a 97% LTV and a 97.5% liquidation threshold, while ankrFLOW outside e-mode carries an 81% liquidation threshold and a 6% liquidation bonus; setUserEMode is guarded only by a post-change health-factor check, and the attacker evades it by dropping out of e-mode inside a nested flash-loan callback at the one point where the position has collateral supplied but no borrow debt registered yet, so the guard sees a debt-free account and passes even though the position is about to carry a WFLOW borrow sized to the 97% e-mode LTV; once the flash loans settle the position is valued at the 81% threshold against a near-97% WFLOW debt, its health factor is below 1 with no price move, and the attacker self-liquidates to seize the ankrFLOW collateral at the 6% bonus and leaves the mode-2 WFLOW borrow behind as unbacked debt, draining the WFLOW reserve; setUserEMode, flashLoan, supply and liquidationCall are all public Aave v3 entry points reachable by a fresh contract with no role, and one transaction runs the cycle 14 times across 14 throwaway position contracts
+### Lost: ~$308K USD reported by Blockaid (estimate across the incident's transactions). This PoC forks one block before the example exploit tx (block 85326750) and reconstructs the attacker side with fresh contracts and typed Aave v3 interface calls on the real on-chain contracts, no vm.mock, no vm.store and no vm.prank of any protocol identity. Each of the 14 rounds deploys a throwaway position contract (matching the 14 clones the attacker deployed on-chain), flash-loans ankrFLOW as collateral, opens a WFLOW variable debt through an inner flash loan while dropping e-mode in the callback, and self-liquidates. The measured WFLOW reserve drain is 5,924,534 WFLOW with a matching 5,924,534 WFLOW of new unbacked variable debt, reproducing the on-chain transaction's reserve delta (18,629,352 to 12,704,818 WFLOW) to the wei. The only injected value is a small ankrFLOW working-capital buffer (1,125,183 consumed) sourced from a real forked holder, not minted, which stands in for the pool's own ankrFLOW custody and reward routing that nets the attacker's ankrFLOW side to zero on-chain (the attacker EOA held no ankrFLOW); it is immaterial next to the WFLOW taken. A negative control runs the identical cycle without the e-mode exit and the self-liquidation reverts with health factor not below threshold, isolating the mid-flash-loan e-mode exit as the defect
+```sh
+FLOW_RPC=https://mainnet.evm.nodes.onflow.org forge test --contracts src/test/2026-11/MOREDeFi_exp.sol -vv --evm-version cancun
+```
+#### Contract
+[MOREDeFi_exp.sol](src/test/2026-11/MOREDeFi_exp.sol)
+
+---
+### 20261115 ChainGames - Chain Games runs a fork of Polygon's ValidatorShare delegated staking for its CHAIN token, and ValidatorShare.restake() reinvests a holder's accrued liquid rewards into new shares as (rewardPerShare - initialRewardPerShare) * balance, so a freshly created contract that receives shares by ERC20 transfer keeps an initialRewardPerShare of 0 against the validator's already-accrued rewardPerShare and restake() mints it a phantom reward backed by no new stake; buyVoucher, transfer, restake, sellVoucher and unstakeClaimTokens are all reachable by a fresh contract with no role, so the attacker buys a 1,000 CHAIN voucher on the open market, routes the whole balance through a new contract each round so every restake() compounds it at about 2.96%, inflates 1,000 CHAIN of real stake into over 36,007,148 shares, sells them into a legacy unbond, waits out the one-second withdrawal delay and claims, and StakeManager.transferFunds pays the full unbond out of the shared pool of nine delegators
+### Lost: ~$20K reported (estimate). This PoC forks one block before the exploit tx and reconstructs the attacker side with a fresh contract and typed interface calls on the real contracts, no vm.mock, no vm.store and no vm.prank of any protocol identity: the 1,000 CHAIN of stake is acquired honestly on the open market by swapping a non-staked USDC seed through the real Uniswap V3 USDC/CHAIN pool (no deal() for the staked CHAIN), buyVoucher takes a legitimate 1,000-share voucher, then the balance is recycled through a fresh throwaway contract 361 times so each restake() mints an unbacked phantom reward and compounds the balance to 37,071,944 shares, sellVoucher writes a legacy unbond of exactly the incident amount, and after warping past the withdrawal delay unstakeClaimTokens drains the pool from 37,939,291 to 1,933,142 CHAIN. The measured drain is 36,007,148.334503496028863428 CHAIN, matching the on-chain exploit transfer to the wei; a negative control shows a fresh account with no inflated unbond reverts with Incomplete withdrawal period, isolating the restake() share minting as the cause
+```sh
+POLYGON_RPC=<polygon archive rpc> forge test --contracts src/test/2026-11/ChainGames_exp.sol -vv
+```
+#### Contract
+[ChainGames_exp.sol](src/test/2026-11/ChainGames_exp.sol)
+
+---
+### 20261110 Unifund - Unifund lets a group swap its pooled funds along an arbitrary Uniswap V2 path, and the group swap facet accounts the WETH spent on the input leg and the WETH received on the output leg as two separate deltas against the same per-group ledger key instead of netting them, so a cyclic path WETH-A-B-WETH whose round trip nets about zero WETH is booked as a WETH gain; there is no guard against path[0] == path[last], and the whole flow (createTokenList, addTokensToList, lockTokenList, create, join, startFunding, the cyclic swap, finish, withdraw) is reachable by a fresh EOA with no role, so the attacker flash-borrows 12 WETH from the Balancer V2 Vault, deploys its own path tokens and seeds rigged WETH/A, A/B, B/WETH pools, creates and joins a group, swaps twice along the cyclic path to double-credit the group's WETH, then finish() and withdraw() pay the phantom balance out of the core's shared pool, taking funds that belong to other groups, with the flash loan repaid in the same callback
+### Lost: ~4.9941 WETH headline. This PoC reconstructs one of the five exploit txs and forks mainnet at the exploit block, driving the real contracts with a fresh attacker contract and typed interface calls, no vm.mock, no vm.store and no vm.prank of any protocol identity: it takes a real 12 WETH flash loan from the Balancer V2 Vault (no deal() for the borrowed WETH), deploys two scratch ERC20s as the attacker's own path tokens, seeds the rigged Uniswap V2 pools, buys iFUND with 0.1 WETH to create and join a group, joins with 1 ETH, then swaps twice along the cyclic path WETH-A-B-WETH so the facet double-credits the group's WETH ledger key, and finish() plus withdraw() realize the phantom out of the core. The core held 4.994488833099649474 WETH entering the tx and this single cyclic-swap group pulls 4.628136547384151187 WETH of it out, leaving 0.366352285715498287 WETH; the measured drain is asserted. A negative control runs the identical setup with the non-cyclic path WETH-A-B and the core is not drained, isolating the cyclic path as the cause. The attacker EOA's cross-tx net over its three txs was about 4.7555 ETH; this file asserts the single tx's measured victim drain rather than the cross-tx figure
+```sh
+forge test --contracts src/test/2026-11/Unifund_exp.sol -vvv
+```
+#### Contract
+[Unifund_exp.sol](src/test/2026-11/Unifund_exp.sol)
+
+---
+### 20261109 GDC - ~$34,649.58 (51.225527454207054005 WBNB). GDC's sell into its Pancake V2 pair forwards 70% and then calls GDCMain.onSellRewards, which pays untrusted referral accounts in BNB, before the reserve-floor burn syncs; two referral EOAs that delegated via EIP-7702 use that callback to push WBNB into the pair and swap its GDC side down to the gross sell, so the floor burn removes the gross amount and the unsynced 30% credit is excess against a near-zero GDC reserve and the deposited WBNB, and the attacker swaps that excess for the pair's WBNB, with the flash loans repaid in the same transaction
+### Lost: ~$34,649.58 (51.225527454207054005 WBNB) drained from the GDC/WBNB pair. This PoC forks one block before the exploit tx and reconstructs the attacker side with a fresh contract and typed interface calls, no vm.etch, no vm.mock, no vm.store and no deal() of borrowed capital. The attacker EOA is already bound, so bindReferral on it reverts AlreadyBound; a fresh seller binds two fresh EOAs, each deposits 0.1 BNB so effectiveReferralCount qualifies the upline (level 1 needs one deposited downline, level 2 needs three, matching the on-chain referral B), and ReferralPush and ReferralSwap are delegated onto those EOAs with signAndAttachDelegation. The deposits add WBNB to the pair, so the floor pin costs more than it did in the attack; a 5,000 WBNB flash swap from the Pancake WBNB/USDT pair covers that and is repaid with the 0.25% fee. The sell moves 41,047.699284897040065420 of the attacker EOA's real GDC, the two Solidity callbacks push WBNB in and swap the pair's GDC side down to the gross sell before the floor burn, and the unsynced 30% credit is swapped for the pair's WBNB. Every loan is repaid in the same transaction. Measured pair loss 51.225608092426029503 WBNB (66,000 wei left) and seller profit 37.745954125452158109 BNB before gas, the incident profit net of that flash-swap fee. The exploit tx netted +50.008850 BNB after gas. The GDC was the EOA's real balance, not minted. The token is not verified; the mechanism was established from the parent-block trace. The on-chain referral bytecode is not replayed
+```sh
+forge test --contracts src/test/2026-11/GDC_exp.sol --evm-version prague -vvv
+```
+#### Contract
+[GDC_exp.sol](src/test/2026-11/GDC_exp.sol)
+
+---
+### 20261104 TENDRIL - TENDRIL's _transfer taxes any non-privileged sell into its USDT pair 30% and, as a side effect of that same transfer, calls the pool controller's sellToken(), which dumps the controller's accumulated TENDRIL into the pair for USDT and controlburns the pair's TENDRIL reserve by about twice the sell amount with no price or reserve guard; the flash loan, the swaps and the tax-triggered sellToken path are all reachable by a fresh contract with no role, so the attacker flash-borrows 30.6M USDT from the PancakeSwap Infinity Vault, skews the pair with a buy that the token forces out to the controller, then one taxed sell makes the controller burn the pair down to dust so the untaxed remainder of the sell swaps against a near-zero reserve and takes the pair's whole USDT balance, flash loan repaid in the same lock
+### Lost: ~$555K drained from the pair / ~$541K payout reported (estimate). This PoC forks one block before the exploit tx and reconstructs the attacker side with a fresh contract and typed interface calls on the real verified contracts, no vm.mock, no vm.store and no vm.prank of any protocol identity (the single vm.prank relocates the attacker's own pre-held TENDRIL working capital from its holder contract into the fresh exploit contract, not a protocol account): it takes the real 30,641,402 USDT flash loan from the PancakeSwap Infinity Vault (no deal() for the borrowed USDT), buys TENDRIL ammo through the unrestricted USDT-FLAP-TENDRIL route, skews the pair with a 4,097,517 USDT buy, then sells back in one swap whose 30% tax auto-triggers the controller's sellToken and controlburn, draining the pair's USDT reserve from 555,670 to ~0 and repaying the loan in the same lock. Net profit 308,959.367543173232679069 USDT, matching the on-chain profit sweep to the wei; the attacker's net is below the full drained reserve because the controller routed part of it to its own fee recipients. The attacker's ~33.06B TENDRIL of pre-positioned working capital was accumulated permissionlessly, not from any privileged source: funding address 0xb87cf5 bought it across 57 ordinary USDT swaps from the unrestricted secondary USDT/TENDRIL pool 0xda0bc72c over ~11 days (net ~7.4K USDT), then moved it to the exploit contract in a setup tx ~147 blocks before the exploit. That secondary pool is depleted at the fork block, so the amount cannot be re-bought atomically on the fork; the PoC forks after the accumulation and relocates the real, already-held on-chain balance into the fresh exploit contract rather than deal()-minting it. It is ordinary attacker capital, not the flash-borrowed asset and not the exploited value
+```sh
+forge test --contracts src/test/2026-11/TENDRIL_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[TENDRIL_exp.sol](src/test/2026-11/TENDRIL_exp.sol)
+
+---
+### 20261101 Premia - Premia v3 UnderwriterVault on Arbitrum resolves the pool it underwrites with _getPoolAddress, which fixes base, quote and oracle to the vault market but lets the caller choose strike and maturity, so an attacker-deployed pool for that market is accepted; deployPool and UnderwriterVault.trade are both permissionless (external nonReentrant, no role), so a buy forces the vault to writeFrom the attacker pool, posting the position's full collateral as the short underwriter and handing the caller the long for only a tiny Black-Scholes premium, which the caller then recovers as fees: it holds LC range orders spread across several operators at one tick, walks the pool's market price across that tick with wash trades, and the resulting per-tick fee growth makes claim() pay its range order roughly the whole pool collateral
+### Lost: ~400.5K USD reported across the campaign; this PoC reproduces the WBTC vault leg end to end. Forking one block before the setup tx, a fresh EOA deploys a pool for the vault's market with an attacker-chosen strike and maturity, seeds LC range orders across three operators at one tick, and after Premia's 60s withdrawal delay forces the vault to underwrite via one permissionless UnderwriterVault.trade(buy 3.75), routing 3.6441 WBTC (97% of victim vault A) into the pool. Eight wash round-trips walk the market price across the tick and the three operators settle their dust orders, corrupting the tick's fee growth so pool.claim() on the attacker's range order pays out 4.4904 WBTC, the exact on-chain figure. After its own LP collateral and the premium, and after repaying a real 0.9 WBTC Balancer flash loan, the attacker nets 3.62484445 WBTC of the vault's collateral, matching the on-chain net on pool A. Typed interface calls on the real verified contracts, no vm.mock, no vm.store, no vm.prank and no bytecode or calldata replay.
+```sh
+forge test --contracts src/test/2026-11/Premia_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[Premia_exp.sol](src/test/2026-11/Premia_exp.sol)
+
+---
+
+### 20261028 ZkLinkNova - zkLink Nova's L1 Arbitrator authenticates a cross-chain claim with a transient finalizeMessageHash that claimMessage never clears and never re-checks per call, and the SyncL2TxHashRelayer that feeds it is public with no role, so an attacker populates a valid transient hash with one relay call then reuses it in a second call that points the claim target at EthereumGateway.sendMessage, which runs ZkLink.syncBatchRoot under the gateway identity and installs an attacker-chosen l2LogsRootHash for a batch, after which withdrawals finalize against forged proofs that the real on-chain verifier accepts
+### Lost: ~$783K reported across the two exploit txs. This PoC reconstructs the first tx, draining 22.431294525563808989 ETH plus 11 ERC20 balances (including 18,113.448053 USDC, 3,360.898152 USDT and 0.17360197 WBTC) from the L1 escrow and the ERC20 bridge to the attacker. A fresh attacker contract drives the real public relayer, Arbitrator, EthereumGateway and ZkLink in one transaction with no vm.mock, no vm.store and no vm.prank of any protocol identity; the attacker-chosen root and every Merkle proof are the real on-chain values, and proveL2MessageInclusion accepts them live because the root is installed through the legitimate syncBatchRoot path. A negative control confirms the first withdrawal reverts when the root install step is skipped
+```sh
+forge test --contracts src/test/2026-10/ZkLinkNovaBridge_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[ZkLinkNovaBridge_exp.sol](src/test/2026-10/ZkLinkNovaBridge_exp.sol)
+
+---
+
+### 20261027 FenceTranchePool - a Valinor Digital tranche pool on Avalanche settles each UTC day by subtracting a scheduled principal payment from the borrower's outstanding principal with no USDC actually repaid, and draw() checks the requested amount against funded principal minus outstanding principal, so at the day rollover the phantom reduction restores draw capacity that was already spent; the borrower side is permissionless, so a fresh contract opens a facility naming itself as borrower, funds the principal with an Aave flash loan and draws it straight back out, then one UTC day later replays the identical draw() calldata to pull the pool's own standing liquidity
+### Lost: ~$1.013M (1,013,353.611686 USDC) drained from the pool on Avalanche. This PoC forks one block before the first draw, deploys a fresh borrower from a new EOA with no role or whitelist, flash-loans the setup principal from Aave V3, opens the facility and draws once so the flash loan is repaid in the same call (net zero), warps across the UTC midnight boundary (day index 20753 to 20754) so the phantom settlement credits the scheduled principal, and replays the identical draw() to drain the pool's own liquidity to zero. The only value injected is the Aave premium (~506.68 USDC, the attacker's own capital, which the on-chain helper was pre-funded with), sourced from a forked USDC holder rather than minted. A negative check confirms the second draw reverts without the day rollover. The pool source is not verified on Snowtrace, so the behaviour is established from the two on-chain traces, not from source
+```sh
+forge test --contracts src/test/2026-10/FenceTranchePool_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[FenceTranchePool_exp.sol](src/test/2026-10/FenceTranchePool_exp.sol)
+
+---
+
+### 20261026 SafeApprovalSquat - the Safe held standing unlimited ERC20 approvals (USDC, WAVAX, WETH.e, BTC.b) set 2026-03-07 and never revoked to a counterfactual address that was empty on Avalanche. That address is the 13th CREATE output of a Safe CreateCall instance which is itself the deterministic CREATE2 output of the Safe Singleton Factory (salt 0, fixed initcode). An ERC20 approval is granted to an address, not to a specific caller, so any fresh EOA can reproduce the same CREATE2-then-CREATE math, occupy the address and call transferFrom to spend the approvals, with no Safe key, signature or role
+### Lost: ~$7.45M drained from a 2-of-7 Safe on Avalanche C-Chain: 3,078,123.681646 USDC, 351,374.076087 WAVAX, 183.747433 WETH.e and 10.773856 BTC.b. The original attacker tx was reverted after an MEV bot front-ran it and landed the identical drain. This PoC forks before the drain and reconstructs the attacker side with no etch and no pre-positioned contracts: it deploys the CreateCall instance through the Safe Singleton Factory, burns 12 throwaway deployments to advance its nonce, deploys the sweeper as the 13th CREATE so it lands at exactly the pre-approved address, verifies the address, then sweeps the four standing approvals out of the Safe for the measured basket above
+```sh
+forge test --contracts src/test/2026-10/SafeApprovalSquat_exp.sol -vvv
+```
+#### Contract
+[SafeApprovalSquat_exp.sol](src/test/2026-10/SafeApprovalSquat_exp.sol)
+
+---
+
+### 20261025 Yapeswap - Yapeswap's WorkersUnion DAO carries a zero quorum (minimumVotes and minimumVotesForProposing are both 0) and factory.feeToSetter, held by the DAO timelock, can re-point the factory's Yearn registry and operator, while each YapePair farms its reserves into whatever vault registry.latestVault(token) returns and credits every token it ships out back to farming[token] so its keepBalance invariant (erc20 balance + farming) still holds after the real tokens have left, so anyone can buy a dust amount of the freely-traded YAPE, lock it for sqrt-weighted voting power, pass a proposal that moves feeToSetter to themselves through real voting and the timelock, swap in a registry pointing at a vault they own, and force a 100% rebalance that ships every pair's reserves straight to the attacker
+### Lost: ~$21.9K drained from six Yapeswap pairs on Ethereum; the attacker contract received DAI 1,691.8, USDC 2,286.2, USDT 8,386.3, WETH 10.516 and WBTC 0.0316. This PoC runs the full governance capture end to end on a pre-execution fork (buy YAPE, lock for voting power, propose, vote, schedule, execute so factory.feeToSetter moves to the attacker through the real DAO and timelock, with no prank and no storage write) and drains the directly-liquid reserves through the malicious registry for a measured 2,254.32 USD; the larger on-chain figure additionally pulled each pair's Yearn-farmed balance back first via setFarmingRatio(0,0)+rebalance, a Yearn v3 allocator withdrawal that is not replayable in pinned pre-execution fork state
+```sh
+forge test --contracts src/test/2026-10/Yapeswap_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[Yapeswap_exp.sol](src/test/2026-10/Yapeswap_exp.sol)
+
+---
+
+### 20261024 X100Senate - the X100 Senate treasury has no snapshot and no timelock, so applyForSenate() is permissionless and propose, vote and execute run in one block, so the attacker flash-borrows 1,942,457 USDT from Aave, buys 38,200 X and freezes it across two helper contracts to seize 2 of 3 senate seats, then passes a DexTreasury v3Swap that dumps 400,000 treasury X into an attacker-created PancakeV3 pool at a manipulated price and resells it on the deep Uniswap pool, repaying the flash loan for a 4,749,726.03 USDT net gain
+### Lost: ~4.75M USDT drained from the X100 treasury on Ethereum in a single atomic tx; the attacker netted 4,749,726.10 USDT. This PoC rebuilds the full capture on a fork at the parent block and lands at 4,749,726.037865 USDT, a 0.06 USDT drift from fork re-ordering
+```sh
+forge test --contracts src/test/2026-10/X100Senate_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[X100Senate_exp.sol](src/test/2026-10/X100Senate_exp.sol)
+### 20261020 SliceFundsModule - permissionless entry point (0x9d2edfac) credits each caller-supplied source's returned amount as a deposit without verifying the module's balance rose, then pays it out of pooled reserves when the flag is set
+### Lost: ~$41K drained from Slice's FundsModule on Base: 8.716935563284127414 ETH and 19,820.734002 USDC to the attacker EOA. The attacker first calls 0x9d2edfac with flag false against the real Slice product contracts to pool other users' funds into the module, then with flag true against two self-deployed source contracts that return a non-zero amount while transferring nothing, paying the pooled reserves out to itself. The PoC reconstructs all 8 ETH legs and 55 of 66 USDC legs; the 11 reverting legs send to recipients that are themselves slicers and do not feed the drainable balance, matching the on-chain loss to within the module's 1-unit payout rounding
+```sh
+forge test --contracts src/test/2026-10/SliceFundsModule_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[SliceFundsModule_exp.sol](src/test/2026-10/SliceFundsModule_exp.sol)
+### Link reference
+
+https://basescan.org/tx/0x02b039a6345348d984e4a0b70dd233127772206e61ce82c390c4709c0b8d790a
+
+---
+
+### 20261019 Argent - an Argent-style smart wallet relays owner and guardian signatures through an execution module that never consumes a nonce or records the signed-message hash, and whose signed deadline is unchecked and overflows, so two signatures that authorized wallet 0xe545 in 2020 and 2021 still pass today and can be resubmitted by anyone, and a recovery-deadline setter whose attacker-supplied period wraps the deadline into the past forces an immediate same-transaction owner change, so the attacker flash-borrows WETH from Balancer, replays the old signatures to drive the wallets to buy MARK in a thin MARK/WETH pool while trading around them, and repeats across the e545 and 5a79 wallets for 50,655.92 USDC
+### Lost: ~$59.8K reported by SlowMist, ~50,655.92 USDC measured on-chain (48,778.499253 from the e545 wallet and 1,877.419234 from the 5a79 wallet). The attacker lifts two owner and guardian signatures that were valid on the e545 wallet at blocks 11266059 (2020-11-16) and 11948627 (2021-02-28) and resubmits them through the execution module, which has no nonce or used-hash check and does not enforce the signed deadline, after a recovery-deadline overflow flips the wallet owner in the same transaction. The PoC forks each leg at the parent of its attack tx, redeploys the attacker's own creation bytecode from a fresh address, and reproduces both legs to the unit
+```sh
+forge test --contracts src/test/2026-10/Argent_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[Argent_exp.sol](src/test/2026-10/Argent_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0xbfed8d33561ed5f9cbd0f4e62a5bbd20187a64f3e22180148dcb58ed6ebaa795
+
+---
+
+### 20261018 AlpsCon - AlpsCon AI Trade Hub still trusts the canonical Hardhat default account 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 on its onlyVerified whitelist, and that account's private key is public, so the attacker uses an EIP-7702 authorization signed with the known key to delegate the account to exploit code and pass every reward gate, and because each reward hub version imports the previous version's balances through migrate() and then pays claimServiceResults() against the version's already-accumulated profitPerShare while the fresh deposit's entryProfitPerShare is still zero, a brand-new flash-funded ALPS stake in the still-open V6 hub is credited the full historical reward history, so the attacker flash-borrows 1,027,990 USDC from Aave, buys and stakes ALPS, imports the stake forward, over-claims the rewards out of V7/V8/V9, unstakes and sells back, and repays the loan for a 152,295.3625 USDC net gain
+### Lost: ~152.8K USDC drained from the AlpsCon AI Trade Hub reward pools on BNB Chain; the attacker EOA received 152,295.3625 USDC before gas, with the Aave flash loan of 1,027,990 USDC repaid in full at 1,028,503.995 USDC. This PoC reconstructs the dominant V9 over-claim leg at a 129,775.6074 USDC net; the remaining 22,519.75 USDC is the V7/V8 cascade inside the real single claimServiceResults() call, which an equivalent standalone call does not reproduce
+```sh
+forge test --contracts src/test/2026-10/AlpsCon_exp.sol --evm-version prague -vvv
+```
+#### Contract
+[AlpsCon_exp.sol](src/test/2026-10/AlpsCon_exp.sol)
+### 20261017 TIPMine - TIPMine.mine() is permissionless (its only guards are a supply flag and a once-per-day timer that is already open at lastMineTime 0), and it burns and pushes 2% of the TIP supply straight out of the live TIP/SOL Pancake pair through the TIP token's burnFromPool and distributeFromPool, each of which force-syncs the pair, so the pair's TIP reserve collapses while its SOL reserve is untouched and TIP reprices ~10^8x, letting anyone holding TIP sell it back into the pool and take the SOL side, so the attacker deals in ~36k SOL of flash capital, buys a little TIP then dumps 35,121 SOL to move most of the pool's TIP onto its own side, calls the ungated mine() to burn the pool's remaining TIP down, and sells the held TIP back for almost the entire SOL reserve
+### Lost: ~667 SOL drained from the TIP/SOL pool on BNB Chain, taken to the attacker EOA as 667.228863551156127021 SOL (SOL Transfer, log index 182); the PoC reconstructs 706.253909658913182860 SOL, the pool's full ~715 SOL reserve, with the ~39 SOL difference being the real multi-source flash-sourcing cost (a Venus-fork SOL borrow plus 13 ecosystem-pool flash loans) that the deal()-modelled, fee-free capital does not incur
+```sh
+forge test --contracts src/test/2026-10/TIPMine_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[TIPMine_exp.sol](src/test/2026-10/TIPMine_exp.sol)
+### 20261017 BiFi - the idle BiFi USDT market freezes its per-block exchange rate and stores the entire 264,059-block inactive gap on the first action, then the interest model charges that full ~36 day gap of deposit interest on every later action in the same block at a utilization rate the attacker sets through permissionless deposit and borrow, so the attacker flash-borrows 40.5M USDT from Morpho, deposits it to seed the frozen gap, borrows to spike utilization, runs a repay and withdraw loop twice to cash out the inflated deposit interest, then repays the loan and swaps the 165,574 USDT surplus to 68.0572 WETH
+### Lost: ~165,574 USDT drained from the BiFi USDT market on Ethereum, swapped to 68.057203111718789216 WETH (the PoC reproduces the surplus to 68.057464 WETH, a sub-0.0003 WETH intra-block drift from the parent-block fork point); the profit was taken one block after the exploit contract was deployed by the MEV bot c0ffeebabe front-running the same permissionless mechanism
+```sh
+forge test --contracts src/test/2026-10/BiFi_exp.sol -vvv
+```
+#### Contract
+[BiFi_exp.sol](src/test/2026-10/BiFi_exp.sol)
+### 20261015 KolanHook - KolanHook settles its escrowed ETH buy-windows at the same Uniswap v4 pool's instantaneous spot price with no TWAP or bound and accept() is ungated once a window has expired, so the attacker flash-borrows 6.7 WETH from Balancer, swaps it to move the KLN spot, then calls accept() on two expired windows it does not own so _closeWindow() mispositions their escrowed ETH as single-sided liquidity around the manipulated price and runs an unbounded buyback, and reverses the swap back through that freshly placed ETH liquidity before repaying the loan for a 1.279453 ETH net gain
+### Lost: 1.279453 ETH net to the attacker EOA on Ethereum (surplus 1.279914429958618589 ETH after the 6.7 WETH Balancer flash loan is repaid, minus ~0.00046 ETH gas), draining KolanHook's full 2.309861 ETH of escrowed window funds
+```sh
+forge test --contracts src/test/2026-10/KolanHook_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[KolanHook_exp.sol](src/test/2026-10/KolanHook_exp.sol)
+### 20261014 UNCXSmartTokenVesting - VestingManager pools every deposit of a given token in one contract and release() pays a slice of the full contract balance over a global share count, release() debits that global count but leaves the position's deposited shares in place and cancel() then debits the same shares a second time, so the attacker flash-borrows each token, creates self-owned vestings whose tranches are already elapsed and so instantly releasable, releases and cancels soft helper vestings to shrink the share denominator while donating token straight into the pool to raise the balance, then releases a payout vesting against the corrupted denominator and inflated balance to over-withdraw the other vesters backing tokens across five ERC-20s
+### Lost: ~88-89K USD across five ERC-20s on Ethereum, retained after the per-token flash loans are repaid and each reproduced to the wei against the tx transfer logs (EDGEN 55,601,598.708417972560603048, ZC 9,055,847.637887682268154756, pepecoin 40,155.284285661160205717, LO0P 65,372.217059159993437512, PAAL 113,657.766933968), the working capital flash-borrowed per token from Uniswap V3 (EDGEN), Uniswap V2 (pepecoin, PAAL) and Uniswap V4 (ZC, LO0P) and repaid in the same leg
+```sh
+forge test --contracts src/test/2026-10/UNCXSmartTokenVesting_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[UNCXSmartTokenVesting_exp.sol](src/test/2026-10/UNCXSmartTokenVesting_exp.sol)
+### 20261009 EtherVista - EtherVistaPair.swap() multiplies its two uint112 reserves inside the K check, so on Solidity 0.5.16 the product wraps modulo 2 to the 112 and the check passes after the real reserve product has fallen. swap() accepts only factory.router(), the routerSetter had just pointed that router at the attacker's contract, and the contract paid 1 wei of VISTA for 21.365578479614736555 WETH, then after a permissionless sync swapped 4.860669107788601981 WETH of that haul for 43855.902196275763910452 VISTA
+### Lost: 7.477952467865157795 WETH and 43,855.902196275763910451 VISTA taken from the VISTA/WETH pair on Ethereum, both asserted to the wei on the attacker EOA and as the pair's loss. The attacker later sold 7.46802069 ETH for 18,590.71646 USDC, which is the reported ~$18.6K, and burned the VISTA; that sale is a later transaction and is not part of this PoC. The PoC forks at block 26152249, one block before setRouter, deploys a fresh router, and repeats the privileged call: routerSetter 0xCA90D843288E35beeADfCe14E5F906e3F1AFc7cB calls setRouter on that contract, the same call it sent to 0x469424b628a9d2036e41496e814Db500D683b120 in tx 0xc97ad886a4cbd022edc33deaa44656d66814fe3df1142d03802c96ce7632cc7a at block 26152250. The on-chain router is not impersonated, and the EOA's later VISTA approval of it is not used; the EOA transfers 1 wei of its own VISTA to the fresh router. That router then runs both swaps on the live pair. Swap 1 pulls 21.365578479614736555 WETH, the output the wrapped product allows, and the true uint256 product falls. The donation, sync, and second swap use the trace amounts.
+```sh
+forge test --contracts src/test/2026-10/EtherVista_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[EtherVista_exp.sol](src/test/2026-10/EtherVista_exp.sol)
+### Link reference
+
+https://x.com/SlowMist_Team/status/2108427455572918626
+
+https://etherscan.io/tx/0xb2c7332d9e1be6a86d9d37083aa4cc0d94b60eb95cc9b29494555a3c09764930
+
+---
+
+### 20261009 BitBay - the UsdcDaiV4Vault _withdraw liquidity==0 branch pays the vault entire DAI and USDC balance to the caller with no share-weighted cap, and reposition() is permissionless once the tick is outside the narrow LP range, so the attacker deposits one wei for a single share, swaps the Uniswap v4 pool to push the tick onto tickUpper, calls reposition to recompute a position whose liquidity rounds to zero and leaves the pooled funds as raw balance, then redeems that one share to sweep the whole 14838 DAI pool
+### Lost: 14838.466608989135865711 DAI swept from the vault by a single 1-wei share on Polygon (reproduced to the wei against the on-chain Withdrawn amount), the attacker then unwound the drained DAI plus flash-loaned capital to a net ~14,813 USDC profit
+```sh
+forge test --contracts src/test/2026-10/BitBay_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[BitBay_exp.sol](src/test/2026-10/BitBay_exp.sol)
+### 20261008 X7Finance - X7Pioneer's claimRewards() adds the unaccounted ETH balance delta into totalRewards on every call but only refreshes lastETHBalance when claimable is non-zero, so calling it with an empty tokenIds array re-counts the same donated delta each time and inflates the per-token reward until a single owned NFT drains the whole pool, the ~26.96 ETH donation supplied by a flash loan and repaid from the drain
+### Lost: ~6.78 ETH to the attacker on Ethereum (attacker EOA balance rose 6.777538 ETH; this reconstruction nets 6.793749214542107991 ETH, the difference being the on-chain Aave flash-loan premium and gas, neither modeled); the single draining claimRewards([300]) pays 33.756919822234785023 ETH, matching the on-chain RewardsClaimed to the wei, with the ~26.96 ETH donation capital returned
+```sh
+forge test --contracts src/test/2026-10/X7Finance_exp.sol -vvv
+```
+#### Contract
+[X7Finance_exp.sol](src/test/2026-10/X7Finance_exp.sol)
+### 20261006 SetProtocol - a second RebalancingSetTokenV3 vault (ETHMACOAPY) hit by the same permissionless actualizeFee() divCeil rounding, the attacker issues the rebalancing set then donates the residual base set into the vault own backing so the zero-fee recompute bumps unitShares from 12253 to 12264, then redeems the same quantity for more collateral than was deposited, the ~116,000 WETH issue/redeem size supplied fee-free by an Aave-v3-fork flash loan
+### Lost: 4.047988247781965824 WETH to the attacker in the first tx (reproduced to the wei) on Ethereum; two independent EOAs drained the ETHMACOAPY rebalancing set across two txs two blocks apart for ~8.11 WETH total, this PoC reconstructs the first tx (0xb54c77dae4c5ff8664779bacfb56d75242f39005b0b7778109d2f9033b9e8fc2) only, the ~116,000 WETH working capital borrowed and repaid in the same tx via a zero-premium Aave-v3-fork flash loan
+```sh
+forge test --contracts src/test/2026-10/SetProtocolETHMACOAPY_exp.sol -vvv
+```
+#### Contract
+[SetProtocolETHMACOAPY_exp.sol](src/test/2026-10/SetProtocolETHMACOAPY_exp.sol)
+### 20261006 SetProtocol - actualizeFee() is permissionless and recomputes unitShares with a divCeil even when it mints zero fee, rounding the backing collateral per share up by one with no fee actually taken, so issuing the rebalancing set before the bump and redeeming the same quantity after returns more collateral than was deposited, the ~25,044 ETH issue/redeem size supplied fee-free by a Uniswap v4 native-ETH flash-accounting loan
+### Lost: 5.083725683631735476 ETH to the attacker (reconstructed, 0.011% over the 5.083148662083682304 ETH taken on-chain) on Ethereum; the collateral backing Set Protocol's RebalancingSetTokenV3 was skimmed through the per-share rounding surplus, the ~25,044 ETH issue/redeem working capital borrowed and repaid in the same tx via Uniswap v4 zero-fee flash accounting
+```sh
+forge test --contracts src/test/2026-10/SetProtocol_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[SetProtocol_exp.sol](src/test/2026-10/SetProtocol_exp.sol)
+### 20261006 MakerDAOFlipKeeper - the dormant ETH-A flip-keeper proxy's drain selector has no ds-auth check, so anyone can call it to make the keeper vat.hope() a caller-supplied worker and then deal its four undealt 2020 ETH-A auctions and flux/exit the freed 200 WETH of collateral out
+### Lost: exactly 200 ETH (200.000000000000000000 WETH, 0xad78ebc5ac6200000 wei, reproduced with zero variance) to a fresh attacker on Ethereum; the dormant keeper proxy's unprotected drain settled its four undealt 2020 ETH-A liquidation auctions (#1457-1460, 50 WETH each) and swept the freed collateral out - not a MakerDAO core bug, the keeper impl's drain selector simply omits the ds-auth modifier that the contract's other functions carry
+```sh
+forge test --contracts src/test/2026-10/MakerDAOFlipKeeper_exp.sol -vvv
+```
+#### Contract
+[MakerDAOFlipKeeper_exp.sol](src/test/2026-10/MakerDAOFlipKeeper_exp.sol)
+### 20261003 MALT - the MALT/DAI sLP runs its below-peg price recovery inside swap() before sending the output, pulling DAI from the Capital Source treasury into the pool, then checks its constant-product invariant against the final balances without separating the injected treasury DAI from the caller's own input, so a negligible 1 DAI swap is credited with thousands of injected DAI and releases a disproportionate MALT output
+### Lost: 13,440.581562307921517594 DAI net profit to the attacker (exactly reproduced) on Polygon; the Capital Source treasury was drained of 12,744.644506590589136718 DAI across two below-peg rebalance injections, the attacker paying just 1 DAI per exploit swap and arbitraging the extracted MALT out on QuickSwap - the ~$72K figure in the original alert does not match the on-chain reconstruction
+```sh
+forge test --contracts src/test/2026-10/MALT_exp.sol -vvv
+```
+#### Contract
+[MALT_exp.sol](src/test/2026-10/MALT_exp.sol)
+### 20261002 GoldPesa - the GPX V4 hook rebalances protocol liquidity inside beforeSwap via a burn and TAKE_PAIR that run in the attacker's own open PoolManager unlock, and never checks the PositionManager deltas are settled first, so an unsettled mint debt parked in the same unlock nets against the hook's burn credit and the attacker walks the freed USDC out
+### Lost: 114,999.999186 USDC (exactly reproduced) on Base; the GPX/USDC V4 pool's protocol liquidity was burned by the hook's own hourly rebalance, and its 148,868.602188 USDC burn credit was split by the shared-unlock delta bug - 33,868.603002 USDC reached the hook while 114,999.999186 USDC paid off the attacker's unsettled mint debt and then exited to the attacker, funded by a 175,000 USDC Morpho flash loan repaid in the same tx
+```sh
+forge test --contracts src/test/2026-10/GoldPesa_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[GoldPesa_exp.sol](src/test/2026-10/GoldPesa_exp.sol)
 ### 20261001 FlashLoopAdapter - a Safe module authenticates its caller by asking that caller whether the module is enabled (self-attestation) and then makes an unconstrained call to a caller-supplied router, letting a fake Safe drive the adapter into draining real Safes that enabled it
 ### Lost: 114.096151 WETH (~$305k, exactly reproduced) on Ethereum; two Safes that enabled the module as a victim were emptied - Safe #1 lost 1306.48 weETH of Aave collateral once its 1335.26 WETH debt was repaid, Safe #2 lost 6.426 weETH, all swapped to WETH via ODOS for the attacker's net
 ```sh
@@ -1917,6 +2613,13 @@ https://bscscan.com/tx/0x70bc4ff8439f74d26d454a53e9a135ac3659a958aa3462218d0db7e
 
 ---
 
+### 20260921 TheRedVillage - ungated PolygonTRVRouter forwardRequest relays an attacker-supplied upgradeTo through the router's _authorizeUpgrade role on the SeasonService UUPS proxy, installing a malicious implementation that uses the proxy's TRVZooKeeper roles to pull every player's approved WETH and sweep the vault
+### Lost: 31.426018474517367982 WETH (~$80.7K) swept from TRVZooKeeper on Polygon; 299 players with standing WETH approvals were pulled for 31.350379502001368 WETH and the vault's pre-existing 0.075638972516 WETH was swept with them, reproduced to the wei
+```sh
+forge test --contracts src/test/2026-09/TheRedVillage_exp.sol -vvv
+```
+#### Contract
+[TheRedVillage_exp.sol](src/test/2026-09/TheRedVillage_exp.sol)
 ### 20260921 DoinGud - acceptOffer replay via missing offer cleanup on the amount=0 path
 ### Lost: 35,380.154566 USDC net (two byte-identical acceptOffer calls each paid out 35,486.935717 USDC from escrow; funded via a UniV2 flash swap, repaid 35,593.716868 USDC)
 ```sh
@@ -2212,6 +2915,37 @@ forge test --contracts src/test/2026-08/AIC_exp.sol -vvv
 ```
 #### Contract
 [AIC_exp.sol](src/test/2026-08/AIC_exp.sol)
+### 20260802 MOKE - settle() tx.origin check lets any EOA latch a manipulated MOKE/USDT price, then claim() mints inflated MOKE against it
+### Lost: ~1546.54 BNB (~41.68M MOKE over-minted)
+```sh
+forge test --contracts src/test/2026-10/MOKE_exp.sol --evm-version prague -vvv
+```
+#### Contract
+[MOKE_exp.sol](src/test/2026-10/MOKE_exp.sol)
+### 20260728 LULA - Rental reward claims call LULA.recycle(), which moves up to a third of the pair's LULA to Rental and sync()s with no USDT leaving, so after a buy routed to the fee-excluded owner bypasses buyEnabled, the claims drain the pair's LULA reserve and 4,999 LULA buys back the pushed USDT plus the pool's liquidity
+### Lost: ~578.3K USDT
+```sh
+forge test --contracts src/test/2026-07/LULA_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[LULA_exp.sol](src/test/2026-07/LULA_exp.sol)
+### Link reference
+https://www.cryptotimes.io/2026/07/29/lula-token-on-bsc-exploited-for-578k-in-reserve-manipulation-attack/
+
+### 20260716 CrowdRingCircle - sell-destroy path burns CRC out of the pair on any non-exempt sell, collapsing the reserve so a follow-up swap drains the pool's USDT
+### Lost: ~201.36K USDT
+```sh
+forge test --contracts src/test/2026-10/CrowdRingCircle_exp.sol -vvv
+```
+#### Contract
+[CrowdRingCircle_exp.sol](src/test/2026-10/CrowdRingCircle_exp.sol)
+### 20260716 PerpetualProtocol - v2 (Curie) unguarded OrderBook funding-growth update lets anyone poison cached funding, draining the Vault
+### Lost: ~3,062.21 USDC
+```sh
+forge test --contracts src/test/2026-10/PerpetualProtocol_exp.sol --evm-version cancun -vvv
+```
+#### Contract
+[PerpetualProtocol_exp.sol](src/test/2026-10/PerpetualProtocol_exp.sol)
 ### 20260706 SummerFi - FleetCommander NAV Inflation via Depegged xUSD
 ### Lost: ~$6M (DAI + LVUSDC shares)
 ```sh
@@ -3333,6 +4067,24 @@ forge test --contracts ./src/test/2026-03/Revamp_exp.sol -vvv --evm-version canc
 ### Link reference
 
 https://x.com/DefimonAlerts/status/2034532544239088053
+
+---
+
+### 20260317 dTRINITY dLEND - Empty-market liquidityIndex inflation
+
+### Lost: ~257K USD
+
+```sh
+forge test --contracts ./src/test/2026-03/dTRINITYdLEND_exp.sol -vvv
+```
+
+#### Contract
+
+[dTRINITYdLEND_exp.sol](src/test/2026-03/dTRINITYdLEND_exp.sol)
+
+### Link reference
+
+https://blog.verichains.io/p/deep-dive-into-the-dtribity-cbbtc
 
 ---
 
